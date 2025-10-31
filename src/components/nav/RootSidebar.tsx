@@ -1,0 +1,47 @@
+import { IconInnerShadowTop } from "@tabler/icons-react";
+import { Link } from "@tanstack/react-router";
+import type * as React from "react";
+import {
+	Sidebar,
+	SidebarContent,
+	SidebarFooter,
+	SidebarHeader,
+	SidebarMenu,
+	SidebarMenuButton,
+	SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import NavGroup from "./NavGroup";
+import { NavMain } from "./NavMain";
+import { NavUser } from "./NavUser";
+import { navData } from "./Nav";
+
+export default function AppSidebar({
+	...props
+}: React.ComponentProps<typeof Sidebar>) {
+	return (
+		<Sidebar collapsible="offcanvas" {...props}>
+			<SidebarHeader>
+				<SidebarMenu>
+					<SidebarMenuItem>
+						<SidebarMenuButton
+							asChild
+							className="data-[slot=sidebar-menu-button]:!p-1.5"
+						>
+							<Link to="/">
+								<IconInnerShadowTop className="!size-5" />
+								<span className="text-base font-semibold">Code Tutor</span>
+							</Link>
+						</SidebarMenuButton>
+					</SidebarMenuItem>
+				</SidebarMenu>
+			</SidebarHeader>
+			<SidebarContent>
+				<NavMain items={navData.navMain} />
+				<NavGroup title="Personal" items={navData.navPersonal} />
+			</SidebarContent>
+			<SidebarFooter>
+				<NavUser />
+			</SidebarFooter>
+		</Sidebar>
+	);
+}
