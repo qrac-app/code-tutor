@@ -14,6 +14,7 @@ import NavGroup from "./NavGroup";
 import { NavMain } from "./NavMain";
 import { NavUser } from "./NavUser";
 import { navData } from "./nav";
+import { Suspense } from "react";
 
 export default function AppSidebar({
 	...props
@@ -40,7 +41,9 @@ export default function AppSidebar({
 				<NavGroup title="Personal" items={navData.navPersonal} />
 			</SidebarContent>
 			<SidebarFooter>
-				<NavUser />
+				<Suspense fallback={<div>Loading...</div>}>
+					<NavUser />
+				</Suspense>
 			</SidebarFooter>
 		</Sidebar>
 	);
