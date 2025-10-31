@@ -1,5 +1,5 @@
 import { useLocation } from "@tanstack/react-router";
-import { navData } from "@/components/nav/Nav";
+import { navData } from "@/components/nav/nav";
 
 export function useCurrentRouteItem() {
 	const { pathname } = useLocation();

@@ -13,7 +13,7 @@ import {
 import NavGroup from "./NavGroup";
 import { NavMain } from "./NavMain";
 import { NavUser } from "./NavUser";
-import { navData } from "./Nav";
+import { navData } from "./nav";
 
 export default function AppSidebar({
 	...props
