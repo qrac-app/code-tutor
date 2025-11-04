@@ -1,6 +1,7 @@
 import { IconInnerShadowTop } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 import type * as React from "react";
+import { Suspense } from "react";
 import {
 	Sidebar,
 	SidebarContent,
@@ -12,9 +13,8 @@ import {
 } from "@/components/ui/sidebar";
 import NavGroup from "./NavGroup";
 import { NavMain } from "./NavMain";
-import { NavUser } from "./NavUser";
+import NavUser, { NavUserSkeleton } from "./NavUser";
 import { navData } from "./nav";
-import { Suspense } from "react";
 
 export default function AppSidebar({
 	...props
@@ -41,7 +41,7 @@ export default function AppSidebar({
 				<NavGroup title="Personal" items={navData.navPersonal} />
 			</SidebarContent>
 			<SidebarFooter>
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<NavUserSkeleton />}>
 					<NavUser />
 				</Suspense>
 			</SidebarFooter>

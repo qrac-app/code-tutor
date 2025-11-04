@@ -39,7 +39,7 @@ function RouteComponent() {
 	};
 
 	return (
-		<div className="relative flex items-center justify-center min-h-screen p-6 overflow-hidden bg-linear-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
+		<div className="relative flex items-center justify-center h-full p-6 overflow-hidden bg-linear-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
 			{/* Grid pattern background */}
 			<div className="absolute inset-0 bg-grid-pattern opacity-[0.02]" />
 

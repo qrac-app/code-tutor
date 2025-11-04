@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useCurrentRouteItem } from "@/hooks/useCurrentRouteIndex";
@@ -14,6 +14,9 @@ export default function RootHeader() {
 					className="mx-2 data-[orientation=vertical]:h-4"
 				/>
 				<h1 className="text-base font-medium">{currentItem?.title}</h1>
+				<div className="ml-auto">
+					<ThemeToggle />
+				</div>
 			</div>
 		</header>
 	);

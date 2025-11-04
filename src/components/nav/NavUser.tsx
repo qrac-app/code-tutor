@@ -27,11 +27,12 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar";
+import { Skeleton } from "../ui/skeleton";
 
-export function NavUser() {
+export default function NavUser() {
 	const { isMobile } = useSidebar();
 	const { data: user } = useSuspenseQuery(
-		convexQuery(api.myFunctions.currentUser, {}),
+		convexQuery(api.auth.currentUserQuery, {}),
 	);
 	const { signOut } = useAuthActions();
 
@@ -122,6 +123,18 @@ export function NavUser() {
 						</Link>
 					</SidebarMenuButton>
 				)}
+			</SidebarMenuItem>
+		</SidebarMenu>
+	);
+}
+
+export function NavUserSkeleton() {
+	return (
+		<SidebarMenu>
+			<SidebarMenuItem>
+				<SidebarMenuButton size="lg">
+					<Skeleton className="w-full h-10 rounded-lg" />
+				</SidebarMenuButton>
 			</SidebarMenuItem>
 		</SidebarMenu>
 	);
