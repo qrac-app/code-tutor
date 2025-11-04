@@ -9,7 +9,8 @@
     "test": "vitest run",
     "format": "biome format",
     "lint": "biome lint",
-    "check": "biome check"
+    "check": "biome check",
+    "convex": "bunx convex dev"
   },
   "dependencies": {
     "@ai-sdk/openai": "^2.0.59",
@@ -47,6 +48,7 @@
     "@tanstack/router-plugin": "^1.132.0",
     "@xyflow/react": "^12.9.2",
     "ai": "^5.0.86",
+    "axios": "^1.13.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

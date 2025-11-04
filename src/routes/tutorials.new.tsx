@@ -1,7 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useConvexMutation } from "@convex-dev/react-query";
+import { useMutation } from "@tanstack/react-query";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { api } from "convex/_generated/api";
 import { BookOpen, Link as LinkIcon, Sparkles } from "lucide-react";
-import { useId, useState } from "react";
-
+import { useEffect, useId, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -26,6 +29,14 @@ function RouteComponent() {
 	const [url, setUrl] = useState("");
 	const promptId = useId();
 	const urlId = useId();
+	const router = useRouter();
+	const {
+		mutate: createBuildAgent,
+		isPending,
+		data,
+	} = useMutation({
+		mutationFn: useConvexMutation(api.buildAgents.createBuildAgent),
+	});
 
 	const handleGenerateFromPrompt = (e: React.FormEvent) => {
 		e.preventDefault();
@@ -33,11 +44,22 @@ function RouteComponent() {
 		console.log("Generate from prompt:", prompt);
 	};
 
-	const handleGenerateFromUrl = (e: React.FormEvent) => {
+	const handleGenerateFromUrl = async (e: React.FormEvent) => {
 		e.preventDefault();
-		// Logic will be added later
-		console.log("Generate from URL:", url);
+		if (!url.trim()) return;
+		createBuildAgent({ url });
 	};
+
+	useEffect(() => {
+		if (data) {
+			router.navigate({
+				to: "/builders/$buildAgentId",
+				params: { buildAgentId: data },
+			});
+		}
+	}, [data, router.navigate]);
+
+	const actionDisabled = isPending || !!data;
 
 	return (
 		<div className="container mx-auto p-6 max-w-4xl">
@@ -137,9 +159,13 @@ function RouteComponent() {
 										type="submit"
 										className="w-full"
 										size="lg"
-										disabled={!url.trim()}
+										disabled={!url.trim() || actionDisabled}
 									>
-										<LinkIcon className="mr-2 h-4 w-4" />
+										{isPending ? (
+											<Spinner className="size-4" />
+										) : (
+											<LinkIcon className="size-4" />
+										)}
 										Analyze Documentation
 									</Button>
 								</form>
@@ -170,9 +196,13 @@ function RouteComponent() {
 										type="submit"
 										className="w-full"
 										size="lg"
-										disabled={!prompt.trim()}
+										disabled={!prompt.trim() || actionDisabled}
 									>
-										<Sparkles className="mr-2 h-4 w-4" />
+										{isPending ? (
+											<Spinner className="size-4" />
+										) : (
+											<Sparkles className="size-4" />
+										)}
 										Generate Tutorial
 									</Button>
 								</form>

@@ -2,6 +2,7 @@ import {
 	IconBook,
 	IconCirclePlusFilled,
 	IconLogin,
+	IconRobot,
 	IconUser,
 	IconUsers,
 } from "@tabler/icons-react";
@@ -48,5 +49,10 @@ export const navData: Record<
 			icon: IconCirclePlusFilled,
 			url: "/tutorials/new",
 		},
+		{
+			title: "Build Agent",
+			icon: IconRobot,
+			url: "/builders/$buildAgentId",
+		}
 	],
 };

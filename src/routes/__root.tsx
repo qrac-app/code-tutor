@@ -9,6 +9,8 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import NotFoundComponent from "@/components/NotFoundComponent";
 import RootHeader from "@/components/nav/RootHeader";
 import RootSidebar from "@/components/nav/RootSidebar";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import { getThemeServerFn } from "@/lib/theme";
 import { SidebarInset, SidebarProvider } from "../components/ui/sidebar";
 import appCss from "../styles.css?url";
 
@@ -36,31 +38,35 @@ export const Route = createRootRouteWithContext<{
 		],
 	}),
 
+	loader: () => getThemeServerFn(),
 	shellComponent: RootDocument,
 	notFoundComponent: NotFoundComponent,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const theme = Route.useLoaderData();
 	return (
-		<html lang="en">
+		<html lang="en" className={theme}>
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				<SidebarProvider
-					style={
-						{
-							"--sidebar-width": "calc(var(--spacing) * 72)",
-							"--header-height": "calc(var(--spacing) * 12)",
-						} as React.CSSProperties
-					}
-				>
-					<RootSidebar variant="inset" />
-					<SidebarInset>
-						<RootHeader />
-						<div className="flex flex-1 flex-col">{children}</div>
-					</SidebarInset>
-				</SidebarProvider>
+				<ThemeProvider theme={theme}>
+					<SidebarProvider
+						style={
+							{
+								"--sidebar-width": "calc(var(--spacing) * 72)",
+								"--header-height": "calc(var(--spacing) * 12)",
+							} as React.CSSProperties
+						}
+					>
+						<RootSidebar variant="inset" />
+						<SidebarInset>
+							<RootHeader />
+							<div className="flex flex-1 flex-col">{children}</div>
+						</SidebarInset>
+					</SidebarProvider>
+				</ThemeProvider>
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",
