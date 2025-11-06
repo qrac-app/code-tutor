@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { UrlSelector } from "@/components/ui/urlSelector";
 
 type Proposition = NonNullable<Doc<"buildAgents">["propositions"]>[number];
 
@@ -23,7 +24,7 @@ export function PropositionSelectionView({
 	const [isCreatingCustom, setIsCreatingCustom] = useState(false);
 	const [customTitle, setCustomTitle] = useState("");
 	const [customDescription, setCustomDescription] = useState("");
-	const [customUrls, setCustomUrls] = useState("");
+	const [selectedUrls, setSelectedUrls] = useState<string[]>([]);
 
 	const propositions = buildAgent.propositions || [];
 
@@ -42,13 +43,12 @@ export function PropositionSelectionView({
 		const customProposition: Proposition = {
 			title: customTitle,
 			description: customDescription,
-			usedUrls: customUrls
-				.split("\n")
-				.map((url) => url.trim())
-				.filter((url) => url.length > 0),
+			usedUrls: selectedUrls,
 		};
 		onSelectProposition(customProposition);
 	};
+
+	const sitemapUrls = buildAgent.sitemap || [];
 
 	return (
 		<div className="flex items-start justify-center min-h-full p-6">
@@ -86,7 +86,7 @@ export function PropositionSelectionView({
 							<CardHeader>
 								<div className="flex items-start gap-3">
 									<div
-										className={`flex-shrink-0 h-6 w-6 rounded-full border-2 flex items-center justify-center ${
+										className={`shrink-0 h-6 w-6 rounded-full border-2 flex items-center justify-center ${
 											selectedId === index
 												? "border-primary bg-primary"
 												: "border-muted-foreground"
@@ -167,19 +167,16 @@ export function PropositionSelectionView({
 							</div>
 
 							<div className="space-y-2">
-								<Label htmlFor="custom-urls">
-									Documentation URLs (one per line)
-								</Label>
-								<Textarea
-									id="custom-urls"
-									placeholder="https://docs.example.com/getting-started&#10;https://docs.example.com/api-reference&#10;https://docs.example.com/examples"
-									value={customUrls}
-									onChange={(e) => setCustomUrls(e.target.value)}
-									rows={4}
+								<Label htmlFor="url-selector">Documentation URLs</Label>
+								<UrlSelector
+									availableUrls={sitemapUrls}
+									selectedUrls={selectedUrls}
+									onSelectedUrlsChange={setSelectedUrls}
+									placeholder="Search sitemap or add custom URL..."
 								/>
 								<p className="text-xs text-muted-foreground">
-									Enter documentation URLs that will be used to build this
-									tutorial
+									Search and select from sitemap, or add custom URLs (must start
+									with http:// or https://)
 								</p>
 							</div>
 						</CardContent>
@@ -192,7 +189,10 @@ export function PropositionSelectionView({
 						size="lg"
 						disabled={
 							(!isCreatingCustom && selectedId === null) ||
-							(isCreatingCustom && (!customTitle || !customDescription))
+							(isCreatingCustom &&
+								(!customTitle ||
+									!customDescription ||
+									selectedUrls.length === 0))
 						}
 						onClick={
 							isCreatingCustom ? handleCreateCustom : handleConfirmSelection

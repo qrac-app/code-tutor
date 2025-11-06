@@ -35,6 +35,19 @@ export const getBuildAgent = query({
   },
 });
 
+export const getBuildAgents = query({
+  handler: async (ctx) => {
+    return await ctx.db.query("buildAgents").order("desc").collect();
+  },
+});
+
+export const deleteBuildAgent = mutation({
+  args: { buildAgentId: v.id("buildAgents") },
+  handler: async (ctx, args) => {
+    await ctx.db.delete(args.buildAgentId);
+  },
+});
+
 export const updateBuildAgent = internalMutation({
   args: {...partial(schema.tables.buildAgents.validator.fields), buildAgentId: v.id("buildAgents")},
   handler: async (ctx, {buildAgentId, ...args}) => {

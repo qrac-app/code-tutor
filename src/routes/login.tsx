@@ -13,9 +13,22 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { rootHeaderTitle } from "@/lib/utils";
 
 export const Route = createFileRoute("/login")({
 	component: RouteComponent,
+	head: () => ({
+		meta: [
+			{
+				title: "Login | Code Tutor",
+			},
+			{
+				name: "description",
+				content: "Login to your Code Tutor account",
+			},
+			rootHeaderTitle("Login"),
+		],
+	}),
 });
 
 function RouteComponent() {

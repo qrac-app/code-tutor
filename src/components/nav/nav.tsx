@@ -1,17 +1,7 @@
-import {
-	IconBook,
-	IconCirclePlusFilled,
-	IconLogin,
-	IconRobot,
-	IconUser,
-	IconUsers,
-} from "@tabler/icons-react";
+import { IconBook, IconRobot, IconUser, IconUsers } from "@tabler/icons-react";
 import type { NavItem } from "@/types";
 
-export const navData: Record<
-	"navMain" | "navPersonal" | "navAuth" | "navCreators",
-	NavItem[]
-> = {
+export const navData: Record<"navMain" | "navPersonal", NavItem[]> = {
 	navMain: [
 		{
 			title: "Tutorials",
@@ -35,24 +25,10 @@ export const navData: Record<
 			icon: IconBook,
 			url: "/my-tutorials",
 		},
-	],
-	navAuth: [
 		{
-			title: "Login",
-			icon: IconLogin,
-			url: "/login",
-		},
-	],
-	navCreators: [
-		{
-			title: "Create New Tutorial",
-			icon: IconCirclePlusFilled,
-			url: "/tutorials/new",
-		},
-		{
-			title: "Build Agent",
+			title: "Build Agents",
 			icon: IconRobot,
-			url: "/builders/$buildAgentId",
-		}
+			url: "/builders",
+		},
 	],
 };

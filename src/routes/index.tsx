@@ -11,8 +11,23 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { rootHeaderTitle } from "@/lib/utils";
 
-export const Route = createFileRoute("/")({ component: App });
+export const Route = createFileRoute("/")({
+	component: App,
+	head: () => ({
+		meta: [
+			{
+				title: "Tutorials | Code Tutor",
+			},
+			{
+				name: "description",
+				content: "Discover tutorials created by the community",
+			},
+			rootHeaderTitle("Tutorials"),
+		],
+	}),
+});
 
 function App() {
 	const { data: tutorials } = useSuspenseQuery(

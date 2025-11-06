@@ -18,9 +18,22 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { rootHeaderTitle } from "@/lib/utils";
 
 export const Route = createFileRoute("/tutorials/new")({
 	component: RouteComponent,
+	head: () => ({
+		meta: [
+			{
+				title: "Create Tutorial | Code Tutor",
+			},
+			{
+				name: "description",
+				content: "Create a new tutorial",
+			},
+			rootHeaderTitle("Create Tutorial"),
+		],
+	}),
 });
 
 function RouteComponent() {

@@ -10,14 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TutorsRouteImport } from './routes/tutors'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as MyTutorialsRouteImport } from './routes/my-tutorials'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuildersIndexRouteImport } from './routes/builders/index'
 import { Route as TutorialsNewRouteImport } from './routes/tutorials.new'
-import { Route as BuildersBuildAgentIdRouteImport } from './routes/builders.$buildAgentId'
+import { Route as BuildersBuildAgentIdRouteImport } from './routes/builders/$buildAgentId'
 
 const TutorsRoute = TutorsRouteImport.update({
   id: '/tutors',
   path: '/tutors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyTutorialsRoute = MyTutorialsRouteImport.update({
+  id: '/my-tutorials',
+  path: '/my-tutorials',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -28,6 +41,11 @@ const LoginRoute = LoginRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuildersIndexRoute = BuildersIndexRouteImport.update({
+  id: '/builders/',
+  path: '/builders/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TutorialsNewRoute = TutorialsNewRouteImport.update({
@@ -44,50 +62,76 @@ const BuildersBuildAgentIdRoute = BuildersBuildAgentIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/my-tutorials': typeof MyTutorialsRoute
+  '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
+  '/builders': typeof BuildersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/my-tutorials': typeof MyTutorialsRoute
+  '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
+  '/builders': typeof BuildersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/my-tutorials': typeof MyTutorialsRoute
+  '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
+  '/builders/': typeof BuildersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/login'
+    | '/my-tutorials'
+    | '/profile'
     | '/tutors'
     | '/builders/$buildAgentId'
     | '/tutorials/new'
+    | '/builders'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/tutors' | '/builders/$buildAgentId' | '/tutorials/new'
+  to:
+    | '/'
+    | '/login'
+    | '/my-tutorials'
+    | '/profile'
+    | '/tutors'
+    | '/builders/$buildAgentId'
+    | '/tutorials/new'
+    | '/builders'
   id:
     | '__root__'
     | '/'
     | '/login'
+    | '/my-tutorials'
+    | '/profile'
     | '/tutors'
     | '/builders/$buildAgentId'
     | '/tutorials/new'
+    | '/builders/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
+  MyTutorialsRoute: typeof MyTutorialsRoute
+  ProfileRoute: typeof ProfileRoute
   TutorsRoute: typeof TutorsRoute
   BuildersBuildAgentIdRoute: typeof BuildersBuildAgentIdRoute
   TutorialsNewRoute: typeof TutorialsNewRoute
+  BuildersIndexRoute: typeof BuildersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -97,6 +141,20 @@ declare module '@tanstack/react-router' {
       path: '/tutors'
       fullPath: '/tutors'
       preLoaderRoute: typeof TutorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-tutorials': {
+      id: '/my-tutorials'
+      path: '/my-tutorials'
+      fullPath: '/my-tutorials'
+      preLoaderRoute: typeof MyTutorialsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -111,6 +169,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/builders/': {
+      id: '/builders/'
+      path: '/builders'
+      fullPath: '/builders'
+      preLoaderRoute: typeof BuildersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tutorials/new': {
@@ -133,9 +198,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
+  MyTutorialsRoute: MyTutorialsRoute,
+  ProfileRoute: ProfileRoute,
   TutorsRoute: TutorsRoute,
   BuildersBuildAgentIdRoute: BuildersBuildAgentIdRoute,
   TutorialsNewRoute: TutorialsNewRoute,
+  BuildersIndexRoute: BuildersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
