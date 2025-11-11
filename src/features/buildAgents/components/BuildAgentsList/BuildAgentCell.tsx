@@ -38,7 +38,7 @@ const statusColors: Record<
 export function BuildAgentCell({ buildAgent }: BuildAgentCellProps) {
 	const router = useRouter();
 	const { mutate: deleteBuildAgent } = useMutation({
-		mutationFn: useConvexMutation(api.buildAgents.deleteBuildAgent),
+		mutationFn: useConvexMutation(api.buildAgents.mutations.deleteBuildAgent),
 	});
 
 	const formattedDate = new Date(buildAgent._creationTime).toLocaleDateString(

@@ -9,6 +9,6 @@ export const getDocumentationUrlMarkdownContentTool = tool({
   }),
   execute: async (args) => {
     const result = await fcScrapeWebsite({ url: args.url, formats: ["markdown"] });
-	return result.markdown || "";
+	  return result.markdown || "";
   },
 });

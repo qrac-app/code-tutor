@@ -1,9 +1,10 @@
 import { v } from "convex/values";
 import { partial } from "convex-helpers/validators";
-import { internalMutation, mutation } from "../_generated/server";
+import { action, internalMutation, mutation } from "../_generated/server";
 import { internal } from "../_generated/api";
 import schema from "../schema";
 import { getAuthUserId } from "@convex-dev/auth/server";
+import { workflow } from "../workflow";
 
 export const createBuildAgent = mutation({
   args: { url: v.string() },
@@ -12,11 +13,12 @@ export const createBuildAgent = mutation({
     if (!userId) {
       throw new Error("User not authenticated");
     }
-    const newBuildAgentId = await ctx.db.insert("buildAgents", { url: args.url, status: "fetching_sitemap" });
+    const newBuildAgentId = await ctx.db.insert("buildAgents", { url: args.url, status: "fetching_sitemap", ownerId: userId });
 
     await ctx.scheduler.runAfter(0, internal.buildAgents.actions.startBuildAgentAction, {
       buildAgentId: newBuildAgentId,
       userId,
+      url: args.url,
     });
     return newBuildAgentId;
   },
@@ -33,5 +35,25 @@ export const updateBuildAgent = internalMutation({
   args: {...partial(schema.tables.buildAgents.validator.fields), buildAgentId: v.id("buildAgents")},
   handler: async (ctx, {buildAgentId, ...args}) => {
     await ctx.db.patch(buildAgentId, args);
+  },
+});
+
+export const updateBuildAgentPropositionAction = mutation({
+  args: { buildAgentId: v.id("buildAgents"), proposition: v.object({
+    title: v.string(),
+    description: v.string(),
+    usedUrls: v.array(v.string()),
+  }) },
+  handler: async (ctx, args) => {
+    const buildAgent = await ctx.runQuery(internal.buildAgents.queries.getBuildAgentInternal, { buildAgentId: args.buildAgentId });
+    if (!buildAgent || !buildAgent.workflowId || buildAgent.status !== "waiting_for_approval") {
+      throw new Error("Build agent not found");
+    }
+    await ctx.db.patch(args.buildAgentId, { status: "generating_tutorial", proposition: args.proposition });
+    await workflow.sendEvent(ctx, {
+      workflowId: buildAgent.workflowId,
+      name: "propositionApproved",
+      value: args.proposition,
+    })
   },
 });

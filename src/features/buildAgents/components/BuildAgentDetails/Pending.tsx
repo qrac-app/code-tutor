@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export function BuildLoadingSkeleton() {
+export default function Pending() {
 	return (
 		<div className="flex items-center justify-center min-h-full p-6">
 			<Card className="w-full max-w-2xl">

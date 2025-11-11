@@ -19,7 +19,7 @@
     "@convex-dev/agent": "^0.2.12",
     "@convex-dev/auth": "^0.0.90",
     "@convex-dev/react-query": "^0.0.0-alpha.11",
-    "@convex-dev/workflow": "^0.2.7",
+    "@convex-dev/workflow": "^0.2.8-alpha.11",
     "@hookform/resolvers": "^5.2.2",
     "@mendable/firecrawl-js": "^4.4.1",
     "@radix-ui/react-avatar": "^1.1.10",

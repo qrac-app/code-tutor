@@ -1,13 +1,12 @@
 import { v } from "convex/values";
-import { internalAction } from "../_generated/server";
+import { action, internalAction } from "../_generated/server";
 import { components, internal } from "../_generated/api";
 import fetchWebPageSitemap from "../../src/lib/fetchWebPageSitemap";
 import fetchWebPageContentSummary from "../../src/lib/fetchWebPageContentSummary";
-import createPropositionsFromBaseContent from "../../src/lib/createPropositionsFromBaseContent";
 import { buildPropositionsAgent, tutorialGenerationAgent } from "./agents";
-import { propositionSchema } from "../../src/buildAgents/types";
 import { createThread } from "@convex-dev/agent";
 import { workflow } from "../workflow";
+import { propositionsSchema, tutorialSchema } from "../../src/features/buildAgents/types";
 
 // Create a new build agent with the given url
 
@@ -27,7 +26,7 @@ export const fetchBaseContentAction = internalAction({
 });
 
 export const startBuildAgentAction = internalAction({
-  args: { buildAgentId: v.id("buildAgents"), userId: v.string() },
+  args: { buildAgentId: v.id("buildAgents"), userId: v.id("users"), url: v.string() },
   handler: async (ctx, args) => {
     const threadId = await createThread(ctx, components.agent, {
       userId: args.userId,
@@ -36,15 +35,15 @@ export const startBuildAgentAction = internalAction({
     await workflow.start(
       ctx,
       internal.buildAgents.workflows.buildAgentWorkflow,
-      { buildAgentId: args.buildAgentId, threadId },
+      { buildAgentId: args.buildAgentId, threadId, url: args.url, userId: args.userId },
     );
   },
 })
 
 export const getBuildPropositionsAction = buildPropositionsAgent.asObjectAction({
-  schema: propositionSchema,
+  schema: propositionsSchema,
 });
 
 export const getBuildTutorialAction = tutorialGenerationAgent.asObjectAction({
-  schema: propositionSchema,
+  schema: tutorialSchema,
 });

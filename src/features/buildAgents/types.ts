@@ -1,6 +1,6 @@
 import z from "zod/v4";
 
-export const propositionSchema = z.object({
+export const propositionsSchema = z.object({
 	propositions: z
 		.array(
 			z.object({
@@ -15,7 +15,7 @@ export const propositionSchema = z.object({
 						"A 2-3 sentence overview explaining what the tutorial will teach and its learning objectives",
 					),
 				usedUrls: z
-					.array(z.string().url())
+					.array(z.url())
 					.describe(
 						"List of documentation URLs (3-10 URLs) that will be referenced to build this tutorial",
 					),

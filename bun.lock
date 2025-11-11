@@ -10,7 +10,7 @@
         "@convex-dev/agent": "^0.2.12",
         "@convex-dev/auth": "^0.0.90",
         "@convex-dev/react-query": "^0.0.0-alpha.11",
-        "@convex-dev/workflow": "^0.2.7",
+        "@convex-dev/workflow": "^0.2.8-alpha.11",
         "@hookform/resolvers": "^5.2.2",
         "@mendable/firecrawl-js": "^4.4.1",
         "@radix-ui/react-avatar": "^1.1.10",
@@ -207,7 +207,7 @@
 
     "@convex-dev/react-query": ["@convex-dev/react-query@0.0.0-alpha.11", "", { "dependencies": { "@auth/core": "^0.37.0", "@convex-dev/auth": "^0.0.83", "convex-helpers": "^0.1.85" }, "peerDependencies": { "@tanstack/react-query": "^5.0.0", "convex": "^1.24.8" } }, "sha512-Fy/p3JOvUUNrbBBQD0AEXcSU40PBu567gm3XRgExHkiKlv07kBOjnuXA0TvodKkryyuHLbuIxYP8XIv03i6DEw=="],
 
-    "@convex-dev/workflow": ["@convex-dev/workflow@0.2.7", "", { "dependencies": { "async-channel": "^0.2.0" }, "peerDependencies": { "@convex-dev/workpool": "^0.2.18", "convex": ">=1.25.0 <1.35.0", "convex-helpers": "^0.1.99" } }, "sha512-BUVJBKSMEuHNztFBlcmCdlsRwdPqLn2iv72teTrHlkMVKvQj1EhBIflT7asjWBrVy3JUgWiVdUbl58xv5+kXSQ=="],
+    "@convex-dev/workflow": ["@convex-dev/workflow@0.2.8-alpha.11", "", { "dependencies": { "async-channel": "^0.2.0" }, "peerDependencies": { "@convex-dev/workpool": "^0.2.19", "convex": ">=1.25.0 <1.35.0", "convex-helpers": "^0.1.99" } }, "sha512-vsvOlY652wGjGfYrbJKPUwkD0rKjTIBfg0DbO79nfjXsRzs+02etVGOGvT8jA2a1UdRh4l+aHqFlpT45nsulMA=="],
 
     "@convex-dev/workpool": ["@convex-dev/workpool@0.2.19", "", { "peerDependencies": { "convex": ">=1.25.0 <1.35.0", "convex-helpers": "^0.1.94" } }, "sha512-U2KwYnsKILyxW1baWEhDv+ZtnL5FZbYFxBT5owQ0Lw/kseiudMZraA4clH+/6gowHSahWpkq4wndhcOfpfhuOA=="],
 

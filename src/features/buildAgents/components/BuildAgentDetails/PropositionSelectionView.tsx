@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { UrlSelector } from "@/components/ui/urlSelector";
 
@@ -13,11 +14,13 @@ type Proposition = NonNullable<Doc<"buildAgents">["propositions"]>[number];
 
 interface PropositionSelectionViewProps {
 	buildAgent: Doc<"buildAgents">;
+	isPending: boolean;
 	onSelectProposition: (proposition: Proposition) => void;
 }
 
 export function PropositionSelectionView({
 	buildAgent,
+	isPending,
 	onSelectProposition,
 }: PropositionSelectionViewProps) {
 	const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -192,13 +195,18 @@ export function PropositionSelectionView({
 							(isCreatingCustom &&
 								(!customTitle ||
 									!customDescription ||
-									selectedUrls.length === 0))
+									selectedUrls.length === 0)) ||
+							isPending
 						}
 						onClick={
 							isCreatingCustom ? handleCreateCustom : handleConfirmSelection
 						}
 					>
-						<Sparkles className="h-4 w-4 mr-2" />
+						{isPending ? (
+							<Spinner className="size-4 mr-2" />
+						) : (
+							<Sparkles className="size-4 mr-2" />
+						)}
 						Generate Tutorial
 					</Button>
 				</div>
