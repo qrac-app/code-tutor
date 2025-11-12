@@ -1,0 +1,11 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { oAuthDiscoveryMetadata } from "better-auth/plugins";
+import { auth } from "../../../convex/betterAuth/auth";
+
+export const Route = createFileRoute("/.well-known/oauth-authorization-server")({
+	server: {
+		handlers: {
+			GET: ({ request }) => oAuthDiscoveryMetadata(auth)(request),
+		},
+	},
+});
