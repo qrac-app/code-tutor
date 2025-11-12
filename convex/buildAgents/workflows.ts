@@ -1,10 +1,12 @@
 import { components } from "../_generated/api";
+import slugify from "slugify";
 
 import { v } from "convex/values";
 import { workflow } from "../workflow";
 import { internal } from "../_generated/api";
 import { saveMessage } from "@convex-dev/agent";
 import { TutorialProposition } from "../../src/lib/createPropositionsFromBaseContent";
+import { createSlug } from "../../src/lib/utils";
 
 export const buildAgentWorkflow = workflow.define({
   args: { buildAgentId: v.id("buildAgents"), threadId: v.string(), url: v.string(), userId: v.id("users") },
@@ -54,7 +56,7 @@ export const buildAgentWorkflow = workflow.define({
     });
     const tutorialResult = await step.runAction(internal.buildAgents.actions.getBuildTutorialAction, { promptMessageId: tutorialPrompt.messageId, threadId });
 
-    const tutorialId = await step.runMutation(internal.tutorials.mutations.createTutorialInternal, { ...tutorialResult.object, ownerId: userId });
+    const tutorialId = await step.runMutation(internal.tutorials.mutations.createTutorialInternal, { ...tutorialResult.object, slug: createSlug(tutorialResult.object.title), ownerId: userId });
     await step.runMutation(internal.buildAgents.mutations.updateBuildAgent, { status: "completed", createdTutorial: tutorialId, buildAgentId: buildAgentId });
   },
 });

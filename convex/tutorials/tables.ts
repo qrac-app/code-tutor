@@ -4,6 +4,7 @@ import { v } from "convex/values";
 export default {
   tutorials: defineTable({
     ownerId: v.optional(v.id("users")),
+    slug: v.string(),
     title: v.string(),
     description: v.string(),
     difficulty: v.optional(v.union(v.literal("beginner"), v.literal("intermediate"), v.literal("advanced"))),
@@ -12,5 +13,5 @@ export default {
       title: v.string(),
       markdown: v.string(),
     }))),
-  }),
+  }).index("slug", ["slug"]).index("ownerId", ["ownerId"]),
 };

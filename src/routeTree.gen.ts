@@ -12,12 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TutorsRouteImport } from './routes/tutors'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as MyTutorialsRouteImport } from './routes/my-tutorials'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuildersIndexRouteImport } from './routes/builders/index'
 import { Route as TutorialsNewRouteImport } from './routes/tutorials.new'
-import { Route as TutorialsTutorialIdRouteImport } from './routes/tutorials/$tutorialId'
 import { Route as BuildersBuildAgentIdRouteImport } from './routes/builders/$buildAgentId'
+import { Route as TutorialsTutorialIdIndexRouteImport } from './routes/tutorials/$tutorialId/index'
+import { Route as TutorialsTutorialIdEditRouteImport } from './routes/tutorials/$tutorialId/edit'
 
 const TutorsRoute = TutorsRouteImport.update({
   id: '/tutors',
@@ -32,6 +34,11 @@ const ProfileRoute = ProfileRouteImport.update({
 const MyTutorialsRoute = MyTutorialsRouteImport.update({
   id: '/my-tutorials',
   path: '/my-tutorials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -54,97 +61,117 @@ const TutorialsNewRoute = TutorialsNewRouteImport.update({
   path: '/tutorials/new',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TutorialsTutorialIdRoute = TutorialsTutorialIdRouteImport.update({
-  id: '/tutorials/$tutorialId',
-  path: '/tutorials/$tutorialId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const BuildersBuildAgentIdRoute = BuildersBuildAgentIdRouteImport.update({
   id: '/builders/$buildAgentId',
   path: '/builders/$buildAgentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorialsTutorialIdIndexRoute =
+  TutorialsTutorialIdIndexRouteImport.update({
+    id: '/tutorials/$tutorialId/',
+    path: '/tutorials/$tutorialId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TutorialsTutorialIdEditRoute = TutorialsTutorialIdEditRouteImport.update({
+  id: '/tutorials/$tutorialId/edit',
+  path: '/tutorials/$tutorialId/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/my-tutorials': typeof MyTutorialsRoute
   '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
-  '/tutorials/$tutorialId': typeof TutorialsTutorialIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders': typeof BuildersIndexRoute
+  '/tutorials/$tutorialId/edit': typeof TutorialsTutorialIdEditRoute
+  '/tutorials/$tutorialId': typeof TutorialsTutorialIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/my-tutorials': typeof MyTutorialsRoute
   '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
-  '/tutorials/$tutorialId': typeof TutorialsTutorialIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders': typeof BuildersIndexRoute
+  '/tutorials/$tutorialId/edit': typeof TutorialsTutorialIdEditRoute
+  '/tutorials/$tutorialId': typeof TutorialsTutorialIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/my-tutorials': typeof MyTutorialsRoute
   '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
-  '/tutorials/$tutorialId': typeof TutorialsTutorialIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders/': typeof BuildersIndexRoute
+  '/tutorials/$tutorialId/edit': typeof TutorialsTutorialIdEditRoute
+  '/tutorials/$tutorialId/': typeof TutorialsTutorialIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/login'
+    | '/mcp'
     | '/my-tutorials'
     | '/profile'
     | '/tutors'
     | '/builders/$buildAgentId'
-    | '/tutorials/$tutorialId'
     | '/tutorials/new'
     | '/builders'
+    | '/tutorials/$tutorialId/edit'
+    | '/tutorials/$tutorialId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
+    | '/mcp'
     | '/my-tutorials'
     | '/profile'
     | '/tutors'
     | '/builders/$buildAgentId'
-    | '/tutorials/$tutorialId'
     | '/tutorials/new'
     | '/builders'
+    | '/tutorials/$tutorialId/edit'
+    | '/tutorials/$tutorialId'
   id:
     | '__root__'
     | '/'
     | '/login'
+    | '/mcp'
     | '/my-tutorials'
     | '/profile'
     | '/tutors'
     | '/builders/$buildAgentId'
-    | '/tutorials/$tutorialId'
     | '/tutorials/new'
     | '/builders/'
+    | '/tutorials/$tutorialId/edit'
+    | '/tutorials/$tutorialId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
+  McpRoute: typeof McpRoute
   MyTutorialsRoute: typeof MyTutorialsRoute
   ProfileRoute: typeof ProfileRoute
   TutorsRoute: typeof TutorsRoute
   BuildersBuildAgentIdRoute: typeof BuildersBuildAgentIdRoute
-  TutorialsTutorialIdRoute: typeof TutorialsTutorialIdRoute
   TutorialsNewRoute: typeof TutorialsNewRoute
   BuildersIndexRoute: typeof BuildersIndexRoute
+  TutorialsTutorialIdEditRoute: typeof TutorialsTutorialIdEditRoute
+  TutorialsTutorialIdIndexRoute: typeof TutorialsTutorialIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -168,6 +195,13 @@ declare module '@tanstack/react-router' {
       path: '/my-tutorials'
       fullPath: '/my-tutorials'
       preLoaderRoute: typeof MyTutorialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -198,18 +232,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutorialsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tutorials/$tutorialId': {
-      id: '/tutorials/$tutorialId'
-      path: '/tutorials/$tutorialId'
-      fullPath: '/tutorials/$tutorialId'
-      preLoaderRoute: typeof TutorialsTutorialIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/builders/$buildAgentId': {
       id: '/builders/$buildAgentId'
       path: '/builders/$buildAgentId'
       fullPath: '/builders/$buildAgentId'
       preLoaderRoute: typeof BuildersBuildAgentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutorials/$tutorialId/': {
+      id: '/tutorials/$tutorialId/'
+      path: '/tutorials/$tutorialId'
+      fullPath: '/tutorials/$tutorialId'
+      preLoaderRoute: typeof TutorialsTutorialIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutorials/$tutorialId/edit': {
+      id: '/tutorials/$tutorialId/edit'
+      path: '/tutorials/$tutorialId/edit'
+      fullPath: '/tutorials/$tutorialId/edit'
+      preLoaderRoute: typeof TutorialsTutorialIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -218,13 +259,15 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
+  McpRoute: McpRoute,
   MyTutorialsRoute: MyTutorialsRoute,
   ProfileRoute: ProfileRoute,
   TutorsRoute: TutorsRoute,
   BuildersBuildAgentIdRoute: BuildersBuildAgentIdRoute,
-  TutorialsTutorialIdRoute: TutorialsTutorialIdRoute,
   TutorialsNewRoute: TutorialsNewRoute,
   BuildersIndexRoute: BuildersIndexRoute,
+  TutorialsTutorialIdEditRoute: TutorialsTutorialIdEditRoute,
+  TutorialsTutorialIdIndexRoute: TutorialsTutorialIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

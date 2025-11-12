@@ -1,6 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import type { Doc } from "convex/_generated/dataModel";
 import { Bookmark, Eye, Play } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { TableCell, TableRow } from "@/components/ui/table";
 
@@ -20,8 +20,16 @@ export function TutorialCell({ tutorial }: TutorialCellProps) {
 
 	return (
 		<TableRow>
-			<TableCell className="font-medium">{tutorial.title}</TableCell>
-			<TableCell className="text-muted-foreground">
+			<TableCell className="font-medium max-w-[250px] whitespace-normal wrap-break-word">
+				<Link
+					className="hover:underline"
+					to={`/tutorials/$tutorialId`}
+					params={{ tutorialId: tutorial._id }}
+				>
+					{tutorial.title}
+				</Link>
+			</TableCell>
+			<TableCell className="text-muted-foreground whitespace-normal wrap-break-word max-w-0">
 				{tutorial.description}
 			</TableCell>
 			<TableCell className="text-muted-foreground">{formattedDate}</TableCell>
@@ -32,9 +40,6 @@ export function TutorialCell({ tutorial }: TutorialCellProps) {
 					</Button>
 					<Button variant="ghost" size="icon" title="Bookmark">
 						<Bookmark className="h-4 w-4" />
-					</Button>
-					<Button variant="ghost" size="icon" title="Show details">
-						<Eye className="h-4 w-4" />
 					</Button>
 				</div>
 			</TableCell>

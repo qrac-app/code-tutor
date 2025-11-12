@@ -16,13 +16,13 @@ export default function TutorialsList() {
 	);
 
 	return (
-		<div className="container mx-auto p-6">
+		<div className="container mx-auto p-6 overflow-x-hidden">
 			<div className="overflow-hidden rounded-lg border">
 				<Table>
 					<TableHeader className="bg-muted sticky top-0 z-10">
 						<TableRow>
 							<TableHead className="w-[250px]">Title</TableHead>
-							<TableHead>Description</TableHead>
+							<TableHead className="min-w-0">Description</TableHead>
 							<TableHead className="w-[150px]">Created</TableHead>
 							<TableHead className="w-[150px]">Actions</TableHead>
 						</TableRow>
