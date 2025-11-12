@@ -88,7 +88,7 @@ export default function NavUser() {
 								</div>
 							</DropdownMenuLabel>
 							<DropdownMenuSeparator />
-							<DropdownMenuGroup>
+							{/* <DropdownMenuGroup>
 								<DropdownMenuItem>
 									<IconUserCircle />
 									Account
@@ -102,7 +102,7 @@ export default function NavUser() {
 									Notifications
 								</DropdownMenuItem>
 							</DropdownMenuGroup>
-							<DropdownMenuSeparator />
+							<DropdownMenuSeparator /> */}
 							<DropdownMenuItem onClick={handleSignOut}>
 								<IconLogout />
 								Log out

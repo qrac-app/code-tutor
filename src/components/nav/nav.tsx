@@ -8,18 +8,18 @@ export const navData: Record<"navMain" | "navPersonal", NavItem[]> = {
 			url: "/",
 			icon: IconBook,
 		},
-		{
-			title: "Tutors",
-			url: "/tutors",
-			icon: IconUsers,
-		},
+		// {
+		// 	title: "Tutors",
+		// 	url: "/tutors",
+		// 	icon: IconUsers,
+		// },
 	],
 	navPersonal: [
-		{
-			title: "Profile",
-			icon: IconUser,
-			url: "/profile",
-		},
+		// {
+		// 	title: "Profile",
+		// 	icon: IconUser,
+		// 	url: "/profile",
+		// },
 		{
 			title: "My Tutorials",
 			icon: IconBook,

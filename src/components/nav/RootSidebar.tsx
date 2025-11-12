@@ -30,7 +30,7 @@ export default function AppSidebar({
 						>
 							<Link to="/">
 								<IconInnerShadowTop className="!size-5" />
-								<span className="text-base font-semibold">Code Tutor</span>
+								<span className="text-base font-semibold">Code Voyager</span>
 							</Link>
 						</SidebarMenuButton>
 					</SidebarMenuItem>

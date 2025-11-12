@@ -1,12 +1,13 @@
-import { rootHeaderTitle } from "@/lib/utils";
 import { createFileRoute } from "@tanstack/react-router";
+import MyTutorialsList from "@/features/tutorials/components/MyTutorialsList";
+import { rootHeaderTitle } from "@/lib/utils";
 
 export const Route = createFileRoute("/my-tutorials")({
 	component: RouteComponent,
 	head: () => ({
 		meta: [
 			{
-				title: "My Tutorials | Code Tutor",
+				title: "My Tutorials | Code Voyager",
 			},
 			{
 				name: "description",
@@ -18,5 +19,5 @@ export const Route = createFileRoute("/my-tutorials")({
 });
 
 function RouteComponent() {
-	return <div>Hello "/my-tutorials"!</div>;
+	return <MyTutorialsList />;
 }

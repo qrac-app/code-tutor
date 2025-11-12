@@ -21,7 +21,7 @@ export const Route = createFileRoute("/tutorials/$tutorialId/")({
 		return {
 			meta: [
 				{
-					title: `${loadedData.title} | Code Tutor`,
+					title: `${loadedData.title} | Code Voyager`,
 				},
 				{
 					name: "description",
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/tutorials/$tutorialId/")({
 				},
 				rootHeaderTitle(loadedData.title),
 			],
-		}
+		};
 	},
 });
 

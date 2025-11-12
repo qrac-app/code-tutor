@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Sparkles } from "lucide-react";
 import { useId, useState } from "react";
-
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -20,11 +20,11 @@ export const Route = createFileRoute("/login")({
 	head: () => ({
 		meta: [
 			{
-				title: "Login | Code Tutor",
+				title: "Login | Code Voyager",
 			},
 			{
 				name: "description",
-				content: "Login to your Code Tutor account",
+				content: "Login to your Code Voyager account",
 			},
 			rootHeaderTitle("Login"),
 		],
@@ -48,11 +48,12 @@ function RouteComponent() {
 				},
 				onSuccess: () => {
 					setMagicLinkLoading(false);
-					alert("Check your email for the magic link!");
+					setStep("linkSent");
+					toast.success("Check your email for the magic link!");
 				},
 				onError: (ctx) => {
 					setMagicLinkLoading(false);
-					alert(ctx.error.message);
+					toast.error(ctx.error.message);
 				},
 			},
 		);

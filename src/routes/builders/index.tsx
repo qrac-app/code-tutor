@@ -7,7 +7,7 @@ export const Route = createFileRoute("/builders/")({
 	head: () => ({
 		meta: [
 			{
-				title: "Build Agents | Code Tutor",
+				title: "Build Agents | Code Voyager",
 			},
 			{
 				name: "description",

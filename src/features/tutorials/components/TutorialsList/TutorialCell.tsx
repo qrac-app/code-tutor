@@ -3,6 +3,7 @@ import type { Doc } from "convex/_generated/dataModel";
 import { Bookmark, Eye, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TableCell, TableRow } from "@/components/ui/table";
+import { StartTutorialDialog } from "../TutorialDetails/StartTutorialDialog";
 
 interface TutorialCellProps {
 	tutorial: Doc<"tutorials">;
@@ -35,12 +36,14 @@ export function TutorialCell({ tutorial }: TutorialCellProps) {
 			<TableCell className="text-muted-foreground">{formattedDate}</TableCell>
 			<TableCell>
 				<div className="flex items-center gap-2">
-					<Button variant="ghost" size="icon" title="Start tutorial">
-						<Play className="h-4 w-4" />
-					</Button>
-					<Button variant="ghost" size="icon" title="Bookmark">
+					<StartTutorialDialog slug={tutorial.slug}>
+						<Button variant="ghost" size="icon" title="Start tutorial">
+							<Play className="h-4 w-4" />
+						</Button>
+					</StartTutorialDialog>
+					{/* <Button variant="ghost" size="icon" title="Bookmark">
 						<Bookmark className="h-4 w-4" />
-					</Button>
+					</Button> */}
 				</div>
 			</TableCell>
 		</TableRow>

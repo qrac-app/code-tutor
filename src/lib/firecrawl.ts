@@ -28,7 +28,7 @@ export async function fcScrapeWebsite(
 	const url = "https://api.firecrawl.dev/v2/scrape";
 
 	try {
-		console.log("Scraping website with url:", config.url);
+		console.log("Scraping website with url:", { config });
 		const response = await axios.post(url, config, {
 			headers: {
 				Authorization: `Bearer ${process.env.FIRECRAWL_API_KEY}`,

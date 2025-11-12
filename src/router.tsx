@@ -11,10 +11,9 @@ export function getRouter() {
 		console.error("missing envar VITE_CONVEX_URL");
 	}
 	const convex = new ConvexReactClient(CONVEX_URL, {
-    unsavedChangesWarning: false,
-  })
-  const convexQueryClient = new ConvexQueryClient(convex)
-
+		unsavedChangesWarning: false,
+	});
+	const convexQueryClient = new ConvexQueryClient(convex);
 
 	const queryClient: QueryClient = new QueryClient({
 		defaultOptions: {
@@ -30,7 +29,7 @@ export function getRouter() {
 		createRouter({
 			routeTree,
 			defaultPreload: "intent",
-			context: { queryClient, convexClient: convex, convexQueryClient }, 
+			context: { queryClient, convexClient: convex, convexQueryClient },
 			scrollRestoration: true,
 			Wrap: ({ children }) => (
 				<ConvexProvider client={convexQueryClient.convexClient}>

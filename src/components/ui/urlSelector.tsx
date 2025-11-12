@@ -8,7 +8,6 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 interface UrlSelectorProps {
@@ -108,7 +107,7 @@ export function UrlSelector({
 					align="start"
 					onOpenAutoFocus={(e) => e.preventDefault()}
 				>
-					<ScrollArea className="max-h-64">
+					<div className="max-h-[400px] overflow-y-auto">
 						<div className="p-1">
 							{/* Filtered URLs from sitemap */}
 							{filteredUrls.length > 0 && (
@@ -154,7 +153,7 @@ export function UrlSelector({
 								</>
 							)}
 						</div>
-					</ScrollArea>
+					</div>
 				</PopoverContent>
 			</Popover>
 

@@ -1,7 +1,14 @@
+import { useConvexMutation } from "@convex-dev/react-query";
+import { IconRefresh } from "@tabler/icons-react";
+import { useMutation } from "@tanstack/react-query";
+import { api } from "convex/_generated/api";
 import type { Doc } from "convex/_generated/dataModel";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { ConfirmationDialog } from "@/components/ConfirmationDialog";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { Spinner } from "@/components/ui/spinner";
 
 type BuildAgentStatus = Doc<"buildAgents">["status"];
 
@@ -58,6 +65,13 @@ export function BuildProgressView({ buildAgent }: BuildProgressViewProps) {
 		"failed",
 		"waiting_for_approval",
 	].includes(buildAgent.status);
+
+	const { mutate: recreateBuildAgent, isPending: isRecreatePending } =
+		useMutation({
+			mutationFn: useConvexMutation(
+				api.buildAgents.mutations.recreateBuildAgent,
+			),
+		});
 
 	return (
 		<div className="flex items-center justify-center min-h-full p-6">
@@ -124,7 +138,7 @@ export function BuildProgressView({ buildAgent }: BuildProgressViewProps) {
 							</div>
 						)}
 
-						{buildAgent.error && (
+						{buildAgent.status === "failed" && buildAgent.error && (
 							<div className="p-4 rounded-lg bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800">
 								<p className="text-sm text-red-800 dark:text-red-300">
 									<strong>Error:</strong> {buildAgent.error}
@@ -136,7 +150,7 @@ export function BuildProgressView({ buildAgent }: BuildProgressViewProps) {
 					{/* Status-specific content */}
 					{isInProgress && (
 						<div className="text-center text-sm text-muted-foreground">
-							This may take a few moments...
+							This may take a few minutes. Sit tight and relax...
 						</div>
 					)}
 
@@ -148,6 +162,29 @@ export function BuildProgressView({ buildAgent }: BuildProgressViewProps) {
 							>
 								View Tutorial →
 							</a>
+						</div>
+					)}
+					{(buildAgent.status === "completed" ||
+						(buildAgent.status === "failed" && buildAgent.proposition)) && (
+						<div className="text-center mt-4">
+							<ConfirmationDialog
+								title="Recreate tutorial?"
+								description="This will remove all current tutorial data and recreate it from scratch. This action cannot be undone."
+								confirmLabel="Yes, recreate"
+								cancelLabel="Cancel"
+								onConfirm={() =>
+									recreateBuildAgent({ buildAgentId: buildAgent._id })
+								}
+							>
+								<Button variant="outline" disabled={isRecreatePending}>
+									{isRecreatePending ? (
+										<Spinner className="size-4" />
+									) : (
+										<IconRefresh className="size-4" />
+									)}
+									Recreate Tutorial
+								</Button>
+							</ConfirmationDialog>
 						</div>
 					)}
 				</CardContent>
