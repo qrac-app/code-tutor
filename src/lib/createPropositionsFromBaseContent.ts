@@ -1,6 +1,6 @@
 import { openai } from "@ai-sdk/openai";
 import { generateObject } from "ai";
-import z from "zod/v3";
+import z from "zod/v4";
 
 const propositionSchema = z.object({
 	propositions: z

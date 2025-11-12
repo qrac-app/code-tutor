@@ -3332,6 +3332,7 @@ export declare const components: {
                   emailVerified: boolean;
                   image?: null | string;
                   name: string;
+                  twoFactorEnabled?: boolean;
                   updatedAt: number;
                   userId?: null | string;
                 };
@@ -3406,6 +3407,7 @@ export declare const components: {
                     | "createdAt"
                     | "updatedAt"
                     | "userId"
+                    | "twoFactorEnabled"
                     | "_id";
                   operator?:
                     | "lt"
@@ -3588,6 +3590,7 @@ export declare const components: {
                     | "createdAt"
                     | "updatedAt"
                     | "userId"
+                    | "twoFactorEnabled"
                     | "_id";
                   operator?:
                     | "lt"
@@ -3832,6 +3835,7 @@ export declare const components: {
                   emailVerified?: boolean;
                   image?: null | string;
                   name?: string;
+                  twoFactorEnabled?: boolean;
                   updatedAt?: number;
                   userId?: null | string;
                 };
@@ -3845,6 +3849,7 @@ export declare const components: {
                     | "createdAt"
                     | "updatedAt"
                     | "userId"
+                    | "twoFactorEnabled"
                     | "_id";
                   operator?:
                     | "lt"
@@ -4058,6 +4063,7 @@ export declare const components: {
                   emailVerified?: boolean;
                   image?: null | string;
                   name?: string;
+                  twoFactorEnabled?: boolean;
                   updatedAt?: number;
                   userId?: null | string;
                 };
@@ -4071,6 +4077,7 @@ export declare const components: {
                     | "createdAt"
                     | "updatedAt"
                     | "userId"
+                    | "twoFactorEnabled"
                     | "_id";
                   operator?:
                     | "lt"

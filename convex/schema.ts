@@ -5,8 +5,8 @@ import buildAgentsTables from "./buildAgents/tables";
 import usersTables from "./users/tables";
 
 export default defineSchema({
-  ...usersTables,
-  ...tutorialTables,
-  ...buildAgentsTables,
-  ...usageTables,
+	...usersTables,
+	...tutorialTables,
+	...buildAgentsTables,
+	...usageTables,
 });

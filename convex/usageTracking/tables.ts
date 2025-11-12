@@ -5,14 +5,14 @@ import { v } from "convex/values";
 
 // If you want to track usage on a granular level, you could do something like this:
 export default {
-  rawUsage: defineTable({
-    userId: v.string(),
-    agentName: v.optional(v.string()),
-    model: v.string(),
-    provider: v.string(),
+	rawUsage: defineTable({
+		userId: v.string(),
+		agentName: v.optional(v.string()),
+		model: v.string(),
+		provider: v.string(),
 
-    // stats
-    usage: vUsage,
-    providerMetadata: v.optional(vProviderMetadata),
-  }),
+		// stats
+		usage: vUsage,
+		providerMetadata: v.optional(vProviderMetadata),
+	}),
 };

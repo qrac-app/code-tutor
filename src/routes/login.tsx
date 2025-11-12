@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Sparkles } from "lucide-react";
 import { useId, useState } from "react";
-
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -48,11 +48,11 @@ function RouteComponent() {
 				},
 				onSuccess: () => {
 					setMagicLinkLoading(false);
-					alert("Check your email for the magic link!");
+					toast.success("Check your email for the magic link!");
 				},
 				onError: (ctx) => {
 					setMagicLinkLoading(false);
-					alert(ctx.error.message);
+					toast.error(ctx.error.message);
 				},
 			},
 		);

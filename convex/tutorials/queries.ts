@@ -3,14 +3,14 @@ import { Doc } from "../_generated/dataModel";
 import { query } from "../_generated/server";
 
 export const getTutorials = query({
-  handler: async (ctx): Promise<Doc<"tutorials">[]> => {
-    return await ctx.db.query("tutorials").collect();
-  },
+	handler: async (ctx): Promise<Doc<"tutorials">[]> => {
+		return await ctx.db.query("tutorials").collect();
+	},
 });
 
 export const getTutorial = query({
-  args: { tutorialId: v.id("tutorials") },
-  handler: async (ctx, args): Promise<Doc<"tutorials"> | null> => {
-    return await ctx.db.get(args.tutorialId);
-  },
+	args: { tutorialId: v.id("tutorials") },
+	handler: async (ctx, args): Promise<Doc<"tutorials"> | null> => {
+		return await ctx.db.get(args.tutorialId);
+	},
 });

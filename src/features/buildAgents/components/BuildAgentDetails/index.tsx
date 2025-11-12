@@ -18,11 +18,10 @@ export default function BuildAgentDetails({
 		}),
 	);
 
-	const {
-		mutate: updateBuildAgentProposition,
-		isPending,
-	} = useMutation({
-		mutationFn: useConvexMutation(api.buildAgents.mutations.updateBuildAgentPropositionAction),
+	const { mutate: updateBuildAgentProposition, isPending } = useMutation({
+		mutationFn: useConvexMutation(
+			api.buildAgents.mutations.updateBuildAgentProposition,
+		),
 	});
 
 	if (!buildAgent) {
@@ -33,7 +32,7 @@ export default function BuildAgentDetails({
 		updateBuildAgentProposition({
 			buildAgentId: buildAgentId,
 			proposition: proposition,
-		})
+		});
 	};
 
 	// Show proposition selection when waiting for approval

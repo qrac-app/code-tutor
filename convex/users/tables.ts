@@ -4,7 +4,7 @@ import { defineTable } from "convex/server";
 import { v } from "convex/values";
 
 export default {
-  users: defineTable({
-    email: v.string(),
-  }),
+	users: defineTable({
+		email: v.string(),
+	}),
 };

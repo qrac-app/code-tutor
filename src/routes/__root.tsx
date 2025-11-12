@@ -20,6 +20,7 @@ import type { ConvexReactClient } from "convex/react";
 import NotFoundComponent from "@/components/NotFoundComponent";
 import RootHeader from "@/components/nav/RootHeader";
 import RootSidebar from "@/components/nav/RootSidebar";
+import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { authClient } from "@/lib/authClient";
 import { getThemeServerFn } from "@/lib/theme";
@@ -128,6 +129,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 					]}
 				/>
 				<Scripts />
+				<Toaster />
 			</body>
 		</html>
 	);

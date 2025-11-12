@@ -34,22 +34,28 @@ export const tutorialSchema = z.object({
 		.describe(
 			"A 2-3 sentence overview explaining what the tutorial will teach and its learning objectives",
 		),
-  difficulty: z.enum(["beginner", "intermediate", "advanced"]).describe("The difficulty level of the tutorial"),
+	difficulty: z
+		.enum(["beginner", "intermediate", "advanced"])
+		.describe("The difficulty level of the tutorial"),
 	tags: z
 		.array(z.string())
 		.describe(
 			"A list of tags that will be used to categorize the tutorial. It should be lowercase with underscore separators. Maximum 5 tags.",
 		),
-	steps: z.array(
-		z.object({
-			title: z
-				.string()
-				.describe("A clear, concise title (3-6 words) for the tutorial step"),
-			markdown: z
-				.string()
-				.describe(
-					"A well-formatted markdown content of the step that will be displayed for the user",
-				),
-		}),
-	),
+	steps: z
+		.array(
+			z.object({
+				title: z
+					.string()
+					.describe("A clear, concise title (3-6 words) for the tutorial step"),
+				markdown: z
+					.string()
+					.describe(
+						"A well-formatted markdown content of the step that will be displayed for the user",
+					),
+			}),
+		)
+		.describe(
+			"A list of steps that will be displayed for the user in his ide, e.g. Cursor. Minimum 5 steps.",
+		),
 });
