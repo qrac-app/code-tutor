@@ -1,11 +1,11 @@
 import { defineSchema } from "convex/server";
-import { authTables } from "@convex-dev/auth/server";
 import usageTables from "./usageTracking/tables";
 import tutorialTables from "./tutorials/tables";
 import buildAgentsTables from "./buildAgents/tables";
+import usersTables from "./users/tables";
 
 export default defineSchema({
-  ...authTables,
+  ...usersTables,
   ...tutorialTables,
   ...buildAgentsTables,
   ...usageTables,
