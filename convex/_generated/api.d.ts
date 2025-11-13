@@ -3334,7 +3334,7 @@ export declare const components: {
                   name: string;
                   twoFactorEnabled?: null | boolean;
                   updatedAt: number;
-                  userId: string;
+                  userId?: null | string;
                 };
                 model: "user";
               }
@@ -4166,7 +4166,7 @@ export declare const components: {
                   name?: string;
                   twoFactorEnabled?: null | boolean;
                   updatedAt?: number;
-                  userId?: string;
+                  userId?: null | string;
                 };
                 where?: Array<{
                   connector?: "AND" | "OR";
@@ -4564,7 +4564,7 @@ export declare const components: {
                   name?: string;
                   twoFactorEnabled?: null | boolean;
                   updatedAt?: number;
-                  userId?: string;
+                  userId?: null | string;
                 };
                 where?: Array<{
                   connector?: "AND" | "OR";

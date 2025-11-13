@@ -38,7 +38,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   name: string;
                   twoFactorEnabled?: null | boolean;
                   updatedAt: number;
-                  userId: string;
+                  userId?: null | string;
                 };
                 model: "user";
               }
@@ -875,7 +875,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   name?: string;
                   twoFactorEnabled?: null | boolean;
                   updatedAt?: number;
-                  userId?: string;
+                  userId?: null | string;
                 };
                 where?: Array<{
                   connector?: "AND" | "OR";
@@ -1274,7 +1274,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   name?: string;
                   twoFactorEnabled?: null | boolean;
                   updatedAt?: number;
-                  userId?: string;
+                  userId?: null | string;
                 };
                 where?: Array<{
                   connector?: "AND" | "OR";

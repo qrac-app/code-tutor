@@ -1,16 +1,17 @@
 import {
-	AuthFunctions,
+	type AuthFunctions,
 	createClient,
 	type GenericCtx,
 } from "@convex-dev/better-auth";
-import { emailOTP, magicLink, twoFactor, mcp } from "better-auth/plugins";
 import { convex } from "@convex-dev/better-auth/plugins";
 import { requireActionCtx } from "@convex-dev/better-auth/utils";
-import { components, internal } from "./_generated/api";
-import { DataModel, Id } from "./_generated/dataModel";
-import { query, QueryCtx } from "./_generated/server";
 import { betterAuth } from "better-auth";
+import { emailOTP, magicLink, mcp, twoFactor } from "better-auth/plugins";
+import { v } from "convex/values";
 import { withoutSystemFields } from "convex-helpers";
+import { components, internal } from "./_generated/api";
+import type { DataModel, Id } from "./_generated/dataModel";
+import { mutation, type QueryCtx, query } from "./_generated/server";
 import authSchema from "./betterAuth/schema";
 import { sendMagicLink, sendOTPVerification } from "./email";
 
@@ -69,7 +70,7 @@ export const createAuth = (
 			additionalFields: {
 				userId: {
 					type: "string",
-					required: true,
+					required: false,
 				},
 			},
 		},
@@ -133,5 +134,37 @@ export const getCurrentUser = query({
 	args: {},
 	handler: async (ctx) => {
 		return safeGetUser(ctx);
+	},
+});
+
+export const getMcpSession = mutation({
+	args: {
+		headers: v.any(),
+	},
+	handler: async (ctx, args) => {
+		console.log("DUPA10", args);
+		const auth = createAuth(ctx);
+
+		// Check authentication
+		const authHeader = args.headers.authorization;
+		if (!authHeader || !authHeader.startsWith("Bearer ")) {
+			return null;
+		}
+
+		// Verify the session using Better Auth
+		const session = await auth.api.getMcpSession({
+			headers: {
+				authorization: authHeader,
+			},
+		});
+
+		if (!session) {
+			return null;
+		}
+
+		return {
+			authenticated: true,
+			userId: session.userId,
+		};
 	},
 });

@@ -1,7 +1,7 @@
-import { createAuth } from "../auth";
 import { getStaticAuth } from "@convex-dev/better-auth";
-import { mutation } from "./_generated/server";
 import { v } from "convex/values";
+import { createAuth } from "../auth";
+import { mutation } from "./_generated/server";
 
 // Export a static instance for Better Auth schema generation
 export const auth = getStaticAuth(createAuth);

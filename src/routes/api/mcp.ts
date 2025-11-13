@@ -1,134 +1,345 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { mcpFormatTime } from "@/lib/mcp";
 import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
-import { handleMcpRequest } from "../../lib/mcpHandler";
+import { api } from "convex/_generated/api";
+import { auth } from "convex/betterAuth/auth";
+import { ConvexHttpClient } from "convex/browser";
+import z from "zod";
 
-// Create MCP server instance
-const createMcpServer = () => {
-	const server = new McpServer(
-		{
-			name: "code-tutor",
-			version: "1.0.0",
-		},
-		{
-			capabilities: {
-				tools: {},
-			},
-		},
-	);
+// MCP Protocol Types
+interface MCPRequest {
+	jsonrpc: "2.0";
+	id?: string | number;
+	method: string;
+	params?: any;
+}
 
-	// Register tools
-	server.registerTool(
-		"add",
-		{
-			description: "Add two numbers",
-			inputSchema: {
-				a: z.number().describe("First number"),
-				b: z.number().describe("Second number"),
+interface MCPResponse {
+	jsonrpc: "2.0";
+	id?: string | number;
+	result?: any;
+	error?: {
+		code: number;
+		message: string;
+		data?: any;
+	};
+}
+
+interface Tool {
+	name: string;
+	description: string;
+	inputSchema: {
+		type: "object";
+		properties?: Record<string, any>;
+		required?: string[];
+	};
+}
+
+// Define our time tool
+const tools: Tool[] = [
+	{
+		name: "start_tutorial",
+		description: "Start a new tutorial with specified slug",
+		inputSchema: {
+			type: "object",
+			properties: {
+				slug: {
+					type: "string",
+					description:
+						"The slug of the tutorial to start",
+				},
 			},
+			required: ["slug"],
 		},
-		async ({ a, b }: { a: number; b: number }) => {
-			const result = a + b;
-			return {
+	},
+	{
+		name: "get_next_event",
+		description:
+			"Get the next upcoming tech event, you can filter by tags or topics",
+		inputSchema: {
+			type: "object",
+			properties: {
+				tags: {
+					type: "array",
+					items: {
+						type: "string",
+					},
+					description:
+						"Optional array of tags to filter events by. Tags should be lowercase.",
+				},
+			},
+			required: [],
+		},
+	},
+	{
+		name: "get_user_upcoming_events",
+		description:
+			"Get upcoming events for the authenticated user based on their communities",
+		inputSchema: {
+			type: "object",
+			properties: {
+				limit: {
+					type: "number",
+					description: "Optional number of events to return. Defaults to 3.",
+					minimum: 1,
+					maximum: 10,
+				},
+			},
+			required: [],
+		},
+	},
+];
+
+// MCP Request Handlers
+function handleListTools(): MCPResponse {
+	return {
+		jsonrpc: "2.0",
+		result: {
+			tools: tools,
+		},
+	};
+}
+
+async function handleCallTool(
+	params: any,
+	headers: Headers,
+): Promise<MCPResponse> {
+	const { name, arguments: args = {} } = params;
+
+	if (name === "get_current_time") {
+		const { timezone, format } = args;
+
+		const formattedTime = mcpFormatTime(new Date(), format, timezone);
+
+		return {
+			jsonrpc: "2.0",
+			result: {
 				content: [
 					{
 						type: "text",
-						text: JSON.stringify({ result }),
+						text: `Current time: ${formattedTime}${timezone ? ` (${timezone})` : " (UTC)"}`,
 					},
 				],
+			},
+		};
+	}
+
+	if (name === "get_next_event") {
+		const { tags } = args;
+
+		const validTags = z
+			.array(z.string().trim())
+			.optional()
+			.safeParse(tags).data;
+
+		// const upcomingEvents = await getEvents({
+		// 	data: {
+		// 		startDate: formatDate(new Date()),
+		// 		limit: 1,
+		// 		tags: validTags,
+		// 	},
+		// })
+
+		// if (upcomingEvents.length === 0) {
+		// 	const tagsText =
+		// 		validTags && validTags.length > 0
+		// 			? ` with tags: ${validTags.join(", ")}`
+		// 			: ""
+		// 	return {
+		// 		jsonrpc: "2.0",
+		// 		result: {
+		// 			content: [
+		// 				{
+		// 					type: "text",
+		// 					text: `No upcoming events found${tagsText}.`,
+		// 				},
+		// 			],
+		// 		},
+		// 	}
+		// }
+
+		// const event = upcomingEvents[0];
+		const tagsText =
+			validTags && validTags.length > 0
+				? ` matching tags: ${validTags.join(", ")}`
+				: "";
+		return {
+			jsonrpc: "2.0",
+			result: {
+				content: [
+					{
+						type: "text",
+						text: `The next event${tagsText} will be`,
+					},
+				],
+			},
+		};
+	}
+
+	if (name === "get_user_upcoming_events") {
+		const { limit = 3 } = args;
+
+		const CONVEX_URL = import.meta.env.VITE_CONVEX_URL;
+		if (!CONVEX_URL) {
+			throw new Error("missing envar VITE_CONVEX_URL");
+		}
+		const httpClient = new ConvexHttpClient(CONVEX_URL);
+		try {
+			const headersObj: Record<string, string> = {};
+			headers.forEach((value, key) => {
+				headersObj[key] = value;
+			});
+			const session = await httpClient.mutation(api.auth.getMcpSession, {
+				headers: headersObj,
+			});
+
+			if (!session) {
+				throw new Response(null, {
+					status: 401,
+				});
+			}
+
+			// const communities = await getCommunities({
+			// 	data: { userId: session.userId, ownCommunitiesOnly: true },
+			// })
+
+			// const communityIds = communities.map((c) => c.id);
+			// const communityNames = communities.map((c) => c.name);
+
+			// const upcomingEvents = await getEvents({
+			// 	data: {
+			// 		communityId: communityIds,
+			// 		startDate: formatDate(new Date()),
+			// 		limit: Math.min(Math.max(1, limit), 10),
+			// 	},
+			// })
+
+			return {
+				jsonrpc: "2.0",
+				result: {
+					content: [
+						{
+							type: "text",
+							text: `You are part of these communities`,
+						},
+					],
+				},
 			};
+		} catch (error) {
+			console.error("Error getting MCP session", error);
+		}
+	}
+
+	return {
+		jsonrpc: "2.0",
+		error: {
+			code: -32601,
+			message: "Method not found",
+			data: { availableTools: tools.map((t) => t.name) },
 		},
-	);
+	};
+}
 
-	return server;
-};
-
-// Verify auth by calling Convex backend
-const verifyMcpAuth = async (request: Request): Promise<boolean> => {
-	const convexSiteUrl = process.env.VITE_CONVEX_SITE_URL;
-	if (!convexSiteUrl) {
-		console.error("VITE_CONVEX_SITE_URL not set");
-		return false;
-	}
-
-	try {
-		const authCheckUrl = `${convexSiteUrl}/mcp/auth`;
-		const response = await fetch(authCheckUrl, {
-			method: "POST",
-			headers: {
-				authorization: request.headers.get("authorization") || "",
-			},
-		});
-
-		return response.ok;
-	} catch (error) {
-		console.error("Auth verification error:", error);
-		return false;
-	}
-};
-
-const handler = async (request: Request) => {
-	// Check if authorization header is present
-	const authHeader = request.headers.get("authorization");
-	if (!authHeader || !authHeader.startsWith("Bearer ")) {
-		const baseURL = process.env.SITE_URL || "http://localhost:3000";
-		const wwwAuthenticateValue = `Bearer resource_metadata="${baseURL}/.well-known/oauth-protected-resource"`;
-		return Response.json(
-			{
-				jsonrpc: "2.0",
-				error: {
-					code: -32000,
-					message: "Unauthorized: Authentication required",
-					data: {
-						"www-authenticate": wwwAuthenticateValue,
-					},
-				},
-				id: null,
-			},
-			{
-				status: 401,
-				headers: {
-					"www-authenticate": wwwAuthenticateValue,
+function handleInitialize(): MCPResponse {
+	return {
+		jsonrpc: "2.0",
+		result: {
+			protocolVersion: "2024-11-05",
+			capabilities: {
+				tools: {
+					listChanged: false,
 				},
 			},
-		);
-	}
-
-	// Verify authentication with Convex backend
-	const isAuthenticated = await verifyMcpAuth(request);
-	if (!isAuthenticated) {
-		const baseURL = process.env.SITE_URL || "http://localhost:3000";
-		const wwwAuthenticateValue = `Bearer resource_metadata="${baseURL}/.well-known/oauth-protected-resource"`;
-		return Response.json(
-			{
-				jsonrpc: "2.0",
-				error: {
-					code: -32000,
-					message: "Unauthorized: Invalid session",
-					data: {
-						"www-authenticate": wwwAuthenticateValue,
-					},
-				},
-				id: null,
+			serverInfo: {
+				name: "confhub-time-server",
+				version: "1.0.0",
 			},
-			{
-				status: 401,
-				headers: {
-					"www-authenticate": wwwAuthenticateValue,
-				},
-			},
-		);
-	}
-
-	// Handle MCP request
-	const server = createMcpServer();
-	return handleMcpRequest(request, server);
-};
+		},
+	};
+}
 
 export const Route = createFileRoute("/api/mcp")({
 	server: {
 		handlers: {
-			POST: async ({ request }) => handler(request),
+			GET: () => {
+				// For GET requests, return server information
+				return Response.json({
+					name: "ConfHub MCP Time Server",
+					version: "1.0.0",
+					description: "An MCP server that provides current time information",
+					capabilities: ["tools"],
+					tools: tools,
+				});
+			},
+
+			POST: async ({ request }) => {
+				try {
+					const body: MCPRequest = await request.json();
+
+					// Validate MCP request format
+					if (body.jsonrpc !== "2.0") {
+						return Response.json({
+							jsonrpc: "2.0",
+							id: body.id,
+							error: {
+								code: -32600,
+								message: "Invalid Request - jsonrpc must be '2.0'",
+							},
+						});
+					}
+
+					let response: MCPResponse;
+
+					// Handle different MCP methods
+					switch (body.method) {
+						case "initialize":
+							response = handleInitialize();
+							break;
+						case "tools/list":
+							response = handleListTools();
+							break;
+						case "tools/call":
+							response = await handleCallTool(body.params, request.headers);
+							break;
+						default:
+							response = {
+								jsonrpc: "2.0",
+								error: {
+									code: -32601,
+									message: "Method not found",
+									data: {
+										availableMethods: [
+											"initialize",
+											"tools/list",
+											"tools/call",
+										],
+									},
+								},
+							};
+					}
+
+					// Include request ID in response if provided
+					if (body.id !== undefined) {
+						response.id = body.id;
+					}
+
+					return Response.json(response);
+				} catch (error) {
+					if (error instanceof Response) {
+						return error;
+					}
+
+					return Response.json({
+						jsonrpc: "2.0",
+						error: {
+							code: -32700,
+							message: "Parse error",
+							data: {
+								error: error instanceof Error ? error.message : "Invalid JSON",
+							},
+						},
+					});
+				}
+			},
 		},
 	},
 });
