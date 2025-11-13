@@ -90,6 +90,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "better-auth@1.3.27": "patches/better-auth@1.3.27.patch",
+  },
   "packages": {
     "@acemir/cssom": ["@acemir/cssom@0.9.23", "", {}, "sha512-2kJ1HxBKzPLbmhZpxBiTZggjtgCwKg1ma5RHShxvd6zgqhDEdEkzpiwe7jLkI2p2BrZvFCXIihdoMkl1H39VnA=="],
 
