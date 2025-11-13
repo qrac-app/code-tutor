@@ -1,3 +1,4 @@
+import { useAuthActions } from "@convex-dev/auth/react";
 import { convexQuery } from "@convex-dev/react-query";
 import {
 	IconCreditCard,
@@ -8,7 +9,7 @@ import {
 	IconUserCircle,
 } from "@tabler/icons-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { api } from "convex/_generated/api";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -26,19 +27,17 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar";
-import { authClient } from "@/lib/authClient";
 import { Skeleton } from "../ui/skeleton";
 
 export default function NavUser() {
 	const { isMobile } = useSidebar();
 	const { data: user } = useSuspenseQuery(
-		convexQuery(api.auth.getCurrentUser, {}),
+		convexQuery(api.auth.currentUserQuery, {}),
 	);
-	const navigate = useNavigate();
+	const { signOut } = useAuthActions();
 
-	const handleSignOut = async () => {
-		await authClient.signOut();
-		void navigate({ to: "/login" });
+	const handleLogout = () => {
+		void signOut();
 	};
 
 	return (
@@ -52,7 +51,7 @@ export default function NavUser() {
 								className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 							>
 								<Avatar className="h-8 w-8 rounded-lg grayscale">
-									<AvatarImage src={user.image || undefined} alt={user.name} />
+									<AvatarImage src={user.image} alt={user.name} />
 									<AvatarFallback className="rounded-lg">CN</AvatarFallback>
 								</Avatar>
 								<div className="grid flex-1 text-left text-sm leading-tight">
@@ -73,10 +72,7 @@ export default function NavUser() {
 							<DropdownMenuLabel className="p-0 font-normal">
 								<div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
 									<Avatar className="h-8 w-8 rounded-lg">
-										<AvatarImage
-											src={user.image || undefined}
-											alt={user.name}
-										/>
+										<AvatarImage src={user.image} alt={user.name} />
 										<AvatarFallback className="rounded-lg">CN</AvatarFallback>
 									</Avatar>
 									<div className="grid flex-1 text-left text-sm leading-tight">
@@ -103,7 +99,7 @@ export default function NavUser() {
 								</DropdownMenuItem>
 							</DropdownMenuGroup>
 							<DropdownMenuSeparator />
-							<DropdownMenuItem onClick={handleSignOut}>
+							<DropdownMenuItem onClick={handleLogout}>
 								<IconLogout />
 								Log out
 							</DropdownMenuItem>

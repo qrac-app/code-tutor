@@ -1,3 +1,4 @@
+import { useAuthActions } from "@convex-dev/auth/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Sparkles } from "lucide-react";
 import { useId, useState } from "react";
@@ -12,7 +13,6 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authClient } from "@/lib/authClient";
 import { rootHeaderTitle } from "@/lib/utils";
 
 export const Route = createFileRoute("/login")({
@@ -33,33 +33,22 @@ export const Route = createFileRoute("/login")({
 
 function RouteComponent() {
 	const [email, setEmail] = useState("");
-	const [magicLinkLoading, setMagicLinkLoading] = useState(false);
+	const [isLoading, setIsLoading] = useState(false);
 	const [step, setStep] = useState<"signIn" | "linkSent">("signIn");
+	const { signIn } = useAuthActions();
 	const emailId = useId();
 
-	const handleMagicLinkSignIn = async () => {
-		await authClient.signIn.magicLink(
-			{
-				email,
-			},
-			{
-				onRequest: () => {
-					setMagicLinkLoading(true);
-				},
-				onSuccess: () => {
-					setMagicLinkLoading(false);
-					alert("Check your email for the magic link!");
-				},
-				onError: (ctx) => {
-					setMagicLinkLoading(false);
-					alert(ctx.error.message);
-				},
-			},
-		);
-	};
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
-		handleMagicLinkSignIn();
+		setIsLoading(true);
+		try {
+			await signIn("resend", { email });
+			setStep("linkSent");
+		} catch (error) {
+			console.error("Failed to send magic link:", error);
+		} finally {
+			setIsLoading(false);
+		}
 	};
 
 	return (
@@ -105,16 +94,16 @@ function RouteComponent() {
 										onChange={(e) => setEmail(e.target.value)}
 										required
 										className="pl-10"
-										disabled={magicLinkLoading}
+										disabled={isLoading}
 									/>
 								</div>
 							</div>
 							<Button
 								type="submit"
 								className="w-full"
-								disabled={magicLinkLoading || !email}
+								disabled={isLoading || !email}
 							>
-								{magicLinkLoading ? (
+								{isLoading ? (
 									<>
 										<span className="animate-spin mr-2">⏳</span>
 										Sending magic link...

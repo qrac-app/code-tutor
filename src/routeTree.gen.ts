@@ -20,7 +20,6 @@ import { Route as TutorialsNewRouteImport } from './routes/tutorials.new'
 import { Route as BuildersBuildAgentIdRouteImport } from './routes/builders/$buildAgentId'
 import { Route as TutorialsTutorialIdIndexRouteImport } from './routes/tutorials/$tutorialId/index'
 import { Route as TutorialsTutorialIdEditRouteImport } from './routes/tutorials/$tutorialId/edit'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const TutorsRoute = TutorsRouteImport.update({
   id: '/tutors',
@@ -78,11 +77,6 @@ const TutorialsTutorialIdEditRoute = TutorialsTutorialIdEditRouteImport.update({
   path: '/tutorials/$tutorialId/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,7 +88,6 @@ export interface FileRoutesByFullPath {
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders': typeof BuildersIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/tutorials/$tutorialId/edit': typeof TutorialsTutorialIdEditRoute
   '/tutorials/$tutorialId': typeof TutorialsTutorialIdIndexRoute
 }
@@ -108,7 +101,6 @@ export interface FileRoutesByTo {
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders': typeof BuildersIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/tutorials/$tutorialId/edit': typeof TutorialsTutorialIdEditRoute
   '/tutorials/$tutorialId': typeof TutorialsTutorialIdIndexRoute
 }
@@ -123,7 +115,6 @@ export interface FileRoutesById {
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders/': typeof BuildersIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/tutorials/$tutorialId/edit': typeof TutorialsTutorialIdEditRoute
   '/tutorials/$tutorialId/': typeof TutorialsTutorialIdIndexRoute
 }
@@ -139,7 +130,6 @@ export interface FileRouteTypes {
     | '/builders/$buildAgentId'
     | '/tutorials/new'
     | '/builders'
-    | '/api/auth/$'
     | '/tutorials/$tutorialId/edit'
     | '/tutorials/$tutorialId'
   fileRoutesByTo: FileRoutesByTo
@@ -153,7 +143,6 @@ export interface FileRouteTypes {
     | '/builders/$buildAgentId'
     | '/tutorials/new'
     | '/builders'
-    | '/api/auth/$'
     | '/tutorials/$tutorialId/edit'
     | '/tutorials/$tutorialId'
   id:
@@ -167,7 +156,6 @@ export interface FileRouteTypes {
     | '/builders/$buildAgentId'
     | '/tutorials/new'
     | '/builders/'
-    | '/api/auth/$'
     | '/tutorials/$tutorialId/edit'
     | '/tutorials/$tutorialId/'
   fileRoutesById: FileRoutesById
@@ -182,7 +170,6 @@ export interface RootRouteChildren {
   BuildersBuildAgentIdRoute: typeof BuildersBuildAgentIdRoute
   TutorialsNewRoute: typeof TutorialsNewRoute
   BuildersIndexRoute: typeof BuildersIndexRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   TutorialsTutorialIdEditRoute: typeof TutorialsTutorialIdEditRoute
   TutorialsTutorialIdIndexRoute: typeof TutorialsTutorialIdIndexRoute
 }
@@ -266,13 +253,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutorialsTutorialIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -286,7 +266,6 @@ const rootRouteChildren: RootRouteChildren = {
   BuildersBuildAgentIdRoute: BuildersBuildAgentIdRoute,
   TutorialsNewRoute: TutorialsNewRoute,
   BuildersIndexRoute: BuildersIndexRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
   TutorialsTutorialIdEditRoute: TutorialsTutorialIdEditRoute,
   TutorialsTutorialIdIndexRoute: TutorialsTutorialIdIndexRoute,
 }

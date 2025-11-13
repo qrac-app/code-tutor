@@ -1,46 +1,21 @@
-import { ConvexBetterAuthProvider } from "@convex-dev/better-auth/react";
-import {
-	fetchSession,
-	getCookieName,
-} from "@convex-dev/better-auth/react-start";
-import type { ConvexQueryClient } from "@convex-dev/react-query";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
 	createRootRouteWithContext,
 	HeadContent,
-	Outlet,
 	Scripts,
-	useRouteContext,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { createServerFn } from "@tanstack/react-start";
-import { getCookie, getRequest } from "@tanstack/react-start/server";
-import type { ConvexReactClient } from "convex/react";
 import NotFoundComponent from "@/components/NotFoundComponent";
 import RootHeader from "@/components/nav/RootHeader";
 import RootSidebar from "@/components/nav/RootSidebar";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { authClient } from "@/lib/authClient";
 import { getThemeServerFn } from "@/lib/theme";
 import { SidebarInset, SidebarProvider } from "../components/ui/sidebar";
 import appCss from "../styles.css?url";
 
-const fetchAuth = createServerFn({ method: "GET" }).handler(async () => {
-	const { createAuth } = await import("../../convex/auth");
-	const { session } = await fetchSession(getRequest());
-	const sessionCookieName = getCookieName(createAuth);
-	const token = getCookie(sessionCookieName);
-	return {
-		userId: session?.user.id,
-		token,
-	};
-});
-
 export const Route = createRootRouteWithContext<{
 	queryClient: QueryClient;
-	convexClient: ConvexReactClient;
-	convexQueryClient: ConvexQueryClient;
 }>()({
 	head: () => ({
 		meta: [
@@ -62,35 +37,11 @@ export const Route = createRootRouteWithContext<{
 			},
 		],
 	}),
-	beforeLoad: async (ctx) => {
-		// all queries, mutations and action made with TanStack Query will be
-		// authenticated by an identity token.
-		const { userId, token } = await fetchAuth();
-		// During SSR only (the only time serverHttpClient exists),
-		// set the auth token to make HTTP queries with.
-		if (token) {
-			ctx.context.convexQueryClient.serverHttpClient?.setAuth(token);
-		}
-		return { userId, token };
-	},
-	loader: () => getThemeServerFn(),
-	notFoundComponent: NotFoundComponent,
-	component: RootComponent,
-});
 
-function RootComponent() {
-	const context = useRouteContext({ from: Route.id });
-	return (
-		<ConvexBetterAuthProvider
-			client={context.convexClient}
-			authClient={authClient}
-		>
-			<RootDocument>
-				<Outlet />
-			</RootDocument>
-		</ConvexBetterAuthProvider>
-	);
-}
+	loader: () => getThemeServerFn(),
+	shellComponent: RootDocument,
+	notFoundComponent: NotFoundComponent,
+});
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	const theme = Route.useLoaderData();

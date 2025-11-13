@@ -3,22 +3,21 @@ import { partial } from "convex-helpers/validators";
 import { action, internalMutation, mutation } from "../_generated/server";
 import { internal } from "../_generated/api";
 import schema from "../schema";
+import { getAuthUserId } from "@convex-dev/auth/server";
 import { workflow } from "../workflow";
-import { authComponent, createAuth } from "../auth";
-import { Id } from "../_generated/dataModel";
 
 export const createBuildAgent = mutation({
   args: { url: v.string() },
   handler: async (ctx, args) => {
-    const userId = (await authComponent.getAuthUser(ctx)).userId;
-    if (!userId) {  
+    const userId = await getAuthUserId(ctx);
+    if (!userId) {
       throw new Error("User not authenticated");
     }
-    const newBuildAgentId = await ctx.db.insert("buildAgents", { url: args.url, status: "fetching_sitemap", ownerId: userId as Id<"users"> });
+    const newBuildAgentId = await ctx.db.insert("buildAgents", { url: args.url, status: "fetching_sitemap", ownerId: userId });
 
     await ctx.scheduler.runAfter(0, internal.buildAgents.actions.startBuildAgentAction, {
       buildAgentId: newBuildAgentId,
-      userId: userId as Id<"users">,
+      userId,
       url: args.url,
     });
     return newBuildAgentId;
