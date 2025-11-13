@@ -17,6 +17,7 @@ import type * as buildAgents_tables from "../buildAgents/tables.js";
 import type * as buildAgents_tools from "../buildAgents/tools.js";
 import type * as buildAgents_workflows from "../buildAgents/workflows.js";
 import type * as http from "../http.js";
+import type * as mcp_queries from "../mcp/queries.js";
 import type * as tutorials_mutations from "../tutorials/mutations.js";
 import type * as tutorials_queries from "../tutorials/queries.js";
 import type * as tutorials_tables from "../tutorials/tables.js";
@@ -50,6 +51,7 @@ declare const fullApi: ApiFromModules<{
   "buildAgents/tools": typeof buildAgents_tools;
   "buildAgents/workflows": typeof buildAgents_workflows;
   http: typeof http;
+  "mcp/queries": typeof mcp_queries;
   "tutorials/mutations": typeof tutorials_mutations;
   "tutorials/queries": typeof tutorials_queries;
   "tutorials/tables": typeof tutorials_tables;

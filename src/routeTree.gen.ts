@@ -12,12 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TutorsRouteImport } from './routes/tutors'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as MyTutorialsRouteImport } from './routes/my-tutorials'
-import { Route as McpRouteImport } from './routes/mcp'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuildersIndexRouteImport } from './routes/builders/index'
 import { Route as TutorialsNewRouteImport } from './routes/tutorials.new'
 import { Route as BuildersBuildAgentIdRouteImport } from './routes/builders/$buildAgentId'
+import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as TutorialsTutorialIdIndexRouteImport } from './routes/tutorials/$tutorialId/index'
 import { Route as TutorialsTutorialIdEditRouteImport } from './routes/tutorials/$tutorialId/edit'
 
@@ -34,11 +34,6 @@ const ProfileRoute = ProfileRouteImport.update({
 const MyTutorialsRoute = MyTutorialsRouteImport.update({
   id: '/my-tutorials',
   path: '/my-tutorials',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -66,6 +61,11 @@ const BuildersBuildAgentIdRoute = BuildersBuildAgentIdRouteImport.update({
   path: '/builders/$buildAgentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMcpRoute = ApiMcpRouteImport.update({
+  id: '/api/mcp',
+  path: '/api/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TutorialsTutorialIdIndexRoute =
   TutorialsTutorialIdIndexRouteImport.update({
     id: '/tutorials/$tutorialId/',
@@ -81,10 +81,10 @@ const TutorialsTutorialIdEditRoute = TutorialsTutorialIdEditRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/mcp': typeof McpRoute
   '/my-tutorials': typeof MyTutorialsRoute
   '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders': typeof BuildersIndexRoute
@@ -94,10 +94,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/mcp': typeof McpRoute
   '/my-tutorials': typeof MyTutorialsRoute
   '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders': typeof BuildersIndexRoute
@@ -108,10 +108,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/mcp': typeof McpRoute
   '/my-tutorials': typeof MyTutorialsRoute
   '/profile': typeof ProfileRoute
   '/tutors': typeof TutorsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/builders/$buildAgentId': typeof BuildersBuildAgentIdRoute
   '/tutorials/new': typeof TutorialsNewRoute
   '/builders/': typeof BuildersIndexRoute
@@ -123,10 +123,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
-    | '/mcp'
     | '/my-tutorials'
     | '/profile'
     | '/tutors'
+    | '/api/mcp'
     | '/builders/$buildAgentId'
     | '/tutorials/new'
     | '/builders'
@@ -136,10 +136,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
-    | '/mcp'
     | '/my-tutorials'
     | '/profile'
     | '/tutors'
+    | '/api/mcp'
     | '/builders/$buildAgentId'
     | '/tutorials/new'
     | '/builders'
@@ -149,10 +149,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/login'
-    | '/mcp'
     | '/my-tutorials'
     | '/profile'
     | '/tutors'
+    | '/api/mcp'
     | '/builders/$buildAgentId'
     | '/tutorials/new'
     | '/builders/'
@@ -163,10 +163,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
-  McpRoute: typeof McpRoute
   MyTutorialsRoute: typeof MyTutorialsRoute
   ProfileRoute: typeof ProfileRoute
   TutorsRoute: typeof TutorsRoute
+  ApiMcpRoute: typeof ApiMcpRoute
   BuildersBuildAgentIdRoute: typeof BuildersBuildAgentIdRoute
   TutorialsNewRoute: typeof TutorialsNewRoute
   BuildersIndexRoute: typeof BuildersIndexRoute
@@ -195,13 +195,6 @@ declare module '@tanstack/react-router' {
       path: '/my-tutorials'
       fullPath: '/my-tutorials'
       preLoaderRoute: typeof MyTutorialsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -239,6 +232,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuildersBuildAgentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mcp': {
+      id: '/api/mcp'
+      path: '/api/mcp'
+      fullPath: '/api/mcp'
+      preLoaderRoute: typeof ApiMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tutorials/$tutorialId/': {
       id: '/tutorials/$tutorialId/'
       path: '/tutorials/$tutorialId'
@@ -259,10 +259,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
-  McpRoute: McpRoute,
   MyTutorialsRoute: MyTutorialsRoute,
   ProfileRoute: ProfileRoute,
   TutorsRoute: TutorsRoute,
+  ApiMcpRoute: ApiMcpRoute,
   BuildersBuildAgentIdRoute: BuildersBuildAgentIdRoute,
   TutorialsNewRoute: TutorialsNewRoute,
   BuildersIndexRoute: BuildersIndexRoute,
