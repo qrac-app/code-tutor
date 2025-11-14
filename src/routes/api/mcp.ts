@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type OAuthAccessToken, withMcpAuth } from "better-auth/plugins";
 import { api } from "convex/_generated/api";
-import { auth } from "convex/betterAuth/auth";
 import { ConvexHttpClient } from "convex/browser";
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
@@ -29,7 +28,9 @@ const handler = withMcpAuth(
 				});
 			},
 		},
-		options: auth.options,
+		options: {
+			baseURL: import.meta.env.VITE_SITE_URL,
+		},
 	},
 	(req, session) => {
 		if (!session) {
