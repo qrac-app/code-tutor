@@ -55,6 +55,10 @@ export const Route = createRootRouteWithContext<{
 			{
 				title: "Code Voyager",
 			},
+			{
+				name: "description",
+				content: "Code Voyager is a platform for creating and sharing AI-powered tutorials via MCP",
+			},
 		],
 		links: [
 			{

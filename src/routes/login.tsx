@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Sparkles } from "lucide-react";
+import { Github, Mail, Sparkles } from "lucide-react";
 import { useId, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -34,6 +34,7 @@ export const Route = createFileRoute("/login")({
 function RouteComponent() {
 	const [email, setEmail] = useState("");
 	const [magicLinkLoading, setMagicLinkLoading] = useState(false);
+	const [socialLoading, setSocialLoading] = useState(false);
 	const [step, setStep] = useState<"signIn" | "linkSent">("signIn");
 	const emailId = useId();
 
@@ -58,6 +59,26 @@ function RouteComponent() {
 			},
 		);
 	};
+
+	const handleSocial = async (provider: "github") => {
+		await authClient.signIn.social(
+			{
+				provider,
+			},
+			{
+				onRequest: () => {
+					setSocialLoading(true);
+				},
+				onSuccess: () => {
+					setSocialLoading(false);
+				},
+				onError: (ctx) => {
+					setSocialLoading(false);
+				},
+			},
+		);
+	};
+
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		handleMagicLinkSignIn();
@@ -93,41 +114,62 @@ function RouteComponent() {
 				</CardHeader>
 				<CardContent>
 					{step === "signIn" ? (
-						<form onSubmit={handleSubmit} className="space-y-4">
-							<div className="space-y-2">
-								<Label htmlFor={emailId}>Email address</Label>
-								<div className="relative">
-									<Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-									<Input
-										id={emailId}
-										type="email"
-										placeholder="you@example.com"
-										value={email}
-										onChange={(e) => setEmail(e.target.value)}
-										required
-										className="pl-10"
-										disabled={magicLinkLoading}
-									/>
+						<div className="space-y-6">
+							<form onSubmit={handleSubmit} className="space-y-4">
+								<div className="space-y-2">
+									<Label htmlFor={emailId}>Email address</Label>
+									<div className="relative">
+										<Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+										<Input
+											id={emailId}
+											type="email"
+											placeholder="you@example.com"
+											value={email}
+											onChange={(e) => setEmail(e.target.value)}
+											required
+											className="pl-10"
+											disabled={magicLinkLoading}
+										/>
+									</div>
 								</div>
+								<Button
+									type="submit"
+									className="w-full"
+									disabled={magicLinkLoading || socialLoading || !email}
+								>
+									{magicLinkLoading ? (
+										<>
+											<span className="animate-spin mr-2">⏳</span>
+											Sending magic link...
+										</>
+									) : (
+										<>
+											<Sparkles className="mr-2 h-4 w-4" />
+											Send magic link
+										</>
+									)}
+								</Button>
+							</form>
+
+							<div className="space-y-6">
+								<div className="relative flex items-center justify-center text-xs text-muted-foreground">
+									<div className="w-full border-t border-dashed border-border" />
+									<span className="absolute px-2 bg-background text-[11px] uppercase tracking-wide">
+										Or continue with
+									</span>
+								</div>
+								<Button
+									type="button"
+									variant="outline"
+									className="w-full"
+									disabled={socialLoading || magicLinkLoading}
+									onClick={() => handleSocial("github")}
+								>
+									<Github className="mr-2 h-4 w-4" />
+									Continue with GitHub
+								</Button>
 							</div>
-							<Button
-								type="submit"
-								className="w-full"
-								disabled={magicLinkLoading || !email}
-							>
-								{magicLinkLoading ? (
-									<>
-										<span className="animate-spin mr-2">⏳</span>
-										Sending magic link...
-									</>
-								) : (
-									<>
-										<Sparkles className="mr-2 h-4 w-4" />
-										Send magic link
-									</>
-								)}
-							</Button>
-						</form>
+						</div>
 					) : (
 						<div className="space-y-4">
 							<div className="rounded-lg bg-muted p-4 text-sm text-center">
