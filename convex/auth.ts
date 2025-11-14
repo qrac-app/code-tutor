@@ -168,3 +168,19 @@ export const getMcpSession = mutation({
 		return session;
 	},
 });
+
+export const getMcpOAuthConfig = mutation({
+	handler: async (ctx) => {
+		const auth = createAuth(ctx);
+
+		return await auth.api.getMcpOAuthConfig();
+	},
+});
+
+export const getMcpProtectedResource = mutation({
+	handler: async (ctx) => {
+		const auth = createAuth(ctx);
+
+		return await auth.api.getMCPProtectedResource();
+	},
+});

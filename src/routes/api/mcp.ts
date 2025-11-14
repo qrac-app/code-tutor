@@ -1,3 +1,4 @@
+import { fetchMutation } from "@/lib/authServer";
 import { createFileRoute } from "@tanstack/react-router";
 import { type OAuthAccessToken, withMcpAuth } from "better-auth/plugins";
 import { api } from "convex/_generated/api";
