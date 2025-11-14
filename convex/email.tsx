@@ -1,12 +1,12 @@
 import { Resend } from "@convex-dev/resend";
-import VerifyEmail from "./emails/verifyEmail";
-import MagicLinkEmail from "./emails/magicLink";
-import VerifyOTP from "./emails/verifyOTP";
 import { render } from "@react-email/components";
 import React from "react";
-import ResetPasswordEmail from "./emails/resetPassword";
 import { components } from "./_generated/api";
-import { ActionCtx } from "./_generated/server";
+import type { ActionCtx } from "./_generated/server";
+import MagicLinkEmail from "./emails/magicLink";
+import ResetPasswordEmail from "./emails/resetPassword";
+import VerifyEmail from "./emails/verifyEmail";
+import VerifyOTP from "./emails/verifyOTP";
 
 const resend: Resend = new Resend(components.resend, {
 	testMode: false,
@@ -25,7 +25,7 @@ const sendEmail = async (
 	},
 ) => {
 	await resend.sendEmail(ctx, {
-		from: "Test <onboarding@domalert.pl>",
+		from: "Code Voyager <onboarding@resend.dev>",
 		to,
 		subject,
 		html,
