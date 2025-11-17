@@ -1,0 +1,3 @@
+[build]
+  command = "npx convex deploy --cmd 'vite build'"
+  publish = "dist/client"
