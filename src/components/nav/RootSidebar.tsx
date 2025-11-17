@@ -1,5 +1,6 @@
 import { IconInnerShadowTop } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
+import { Image } from "@unpic/react";
 import type * as React from "react";
 import { Suspense } from "react";
 import {
@@ -29,7 +30,12 @@ export default function AppSidebar({
 							className="data-[slot=sidebar-menu-button]:!p-1.5"
 						>
 							<Link to="/">
-								<IconInnerShadowTop className="!size-5" />
+								<Image
+									src="/logo.png"
+									alt="Code Voyager"
+									width={20}
+									height={20}
+								/>
 								<span className="text-base font-semibold">Code Voyager</span>
 							</Link>
 						</SidebarMenuButton>

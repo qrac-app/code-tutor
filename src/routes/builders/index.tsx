@@ -1,6 +1,6 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { rootHeaderTitle } from "@/lib/utils";
 import BuildAgentsList from "@/features/buildAgents/components/BuildAgentsList";
+import { rootHeaderTitle } from "@/lib/utils";
 
 export const Route = createFileRoute("/builders/")({
 	component: RouteComponent,
