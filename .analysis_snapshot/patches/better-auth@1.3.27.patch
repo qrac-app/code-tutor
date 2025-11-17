@@ -1,0 +1,26 @@
+diff --git a/dist/plugins/index.cjs b/dist/plugins/index.cjs
+index 0dcb1a0a3a5dc0d2037d1db4ad58d5eaac7033d5..fa969392d8c536ab02cd6535f7de1fcb46ff807a 100644
+--- a/dist/plugins/index.cjs
++++ b/dist/plugins/index.cjs
+@@ -772,7 +772,7 @@ const mcp = (options) => {
+             family_name: user.name.split(" ")[1],
+             name: user.name,
+             profile: user.image,
+-            updated_at: user.updatedAt.toISOString()
++            updated_at: Math.floor(new Date(user.updatedAt).getTime() / 1000),
+           };
+           const email = {
+             email: user.email,
+diff --git a/dist/plugins/index.mjs b/dist/plugins/index.mjs
+index 6c4398e9fbdae07729eea3ab00ec0ac7bbafa383..cd8267c0326385c65751017e56989550d2e2c8e1 100644
+--- a/dist/plugins/index.mjs
++++ b/dist/plugins/index.mjs
+@@ -758,7 +758,7 @@ const mcp = (options) => {
+             family_name: user.name.split(" ")[1],
+             name: user.name,
+             profile: user.image,
+-            updated_at: user.updatedAt.toISOString()
++            updated_at: Math.floor(new Date(user.updatedAt).getTime() / 1000),
+           };
+           const email = {
+             email: user.email,
